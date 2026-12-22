@@ -19,7 +19,9 @@ h1{font-size:clamp(2.5rem,4.5vw,4.7rem);line-height:1.03}h2{font-size:clamp(2.3r
 .w{max-width:1320px;margin:0 auto;padding-inline:clamp(20px,4vw,56px)}
 .note{background:var(--slate);color:#dfe5e4;font-size:15px;line-height:1.4;text-align:center;padding:8px 20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:4px;background:var(--copper);color:#fff;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform var(--fast) var(--snap),background var(--base)}
-.btn:hover{background:#833c17}.btn:active,.sw:active,.seg label:active{transform:scale(.96)}
+.btn,.row>button{position:relative;overflow:hidden}.btn:hover{background:#833c17}.btn:active,.sw:active,.seg label:active,.ch label:active,.nav a.l:active,.x:active{transform:scale(.94)}.btn.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:none}}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.32;transform:translate(-50%,-50%) scale(0);animation:rip .65s cubic-bezier(.2,.7,.3,1) forwards}@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.sw span,.ch span{transition:transform .3s cubic-bezier(.3,1.7,.5,1),background .2s,color .2s}.sw:has(:checked) span{transform:scale(1.12)}
 .btn.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.o:hover{background:#ffffff26}
 /* The stage: one 3D roof from the first screen through every layer */
 .stage{position:relative;height:640vh;--sky1:#eef0ee;--sky2:#c3cac9;transition:color .9s}
@@ -146,6 +148,9 @@ const e=$("#end"),r=e.getBoundingClientRect();if(!calm&&r.top<innerHeight&&r.bot
 addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);onS();
 $$(".seg").forEach(s=>s.addEventListener("change",()=>{const i=$$("input",s).findIndex(x=>x.checked);$("i",s).style.transform=`translateX(${i*100}%)`}));
 $$("[name=wx]").forEach(i=>i.onchange=()=>{root.dataset.wx=i.value;S&&S.weather(i.value)});$$("[name=col]").forEach(i=>i.onchange=()=>S&&S.color(i.value));
+// Every button answers the tap: a ripple from the finger, then a small spring back
+addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.row>button");if(!b||calm)return;const q=b.getBoundingClientRect(),d=Math.max(q.width,q.height)*2.2,s=document.createElement("span");s.className="rip";s.style.cssText=`left:${e.clientX-q.left}px;top:${e.clientY-q.top}px;width:${d}px;height:${d}px`;b.append(s);setTimeout(()=>s.remove(),700)});
+addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||calm)return;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")});
 // Services
 const SV=[["It’s leaking","Put a bucket under it and call us. We cover the hole first, then find where the water really gets in, which is often a few feet from the stain.","1633759593085-1eaeb724fc88","A roofer working on the shingles of a house"],["Shingles are missing after a storm","We check the whole roof, not just the bare patch, and give you dated photos you can send to your insurance company.","1792512519713-2acdf8710996","Rain water pouring off the edge of a roof"],["The roof is just old","Granules in the gutter and curled edges mean it’s close. We tell you if it has a few years left or if it’s time for a new one.","1635424709845-3a85ad5e1f5e","Two roofers measuring a new roof"],["I want a metal roof","Standing seam panels with hidden fasteners, folded on site to fit your roof.","1602193069473-0c78775ec7e1","Dark standing seam metal roof under a cloudy sky"],["The gutters overflow","We clean, re-hang or replace them, and check the wood behind for rot.","1643649819759-179a52cf819d","Close view of a gutter with a water drop"]];
 const U=(i,w)=>`https://images.unsplash.com/photo-${i}?w=${w}&q=80`;
@@ -160,7 +165,7 @@ $("#ar").oninput=size;$$("[name=pt]").forEach(i=>i.addEventListener("change",siz
 // Sample booking: nothing leaves the page
 (()=>{const d=$("#bd"),f=$("#bf"),ok=$(".ok",d),days=[];for(let i=1;days.length<4;i++){const x=new Date(Date.now()+i*864e5),t=x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});if(/Sat|Sun|Dec 25|Jan 1$/.test(t))continue;days.push(t)}
 $("#bs").innerHTML=SV.map(s=>`<option>${s[0]}</option>`).join("")+"<option>Something else</option>";$("#days").innerHTML=days.map((x,i)=>`<label><input type="radio" name="d" value="${x}"${i?"":" checked"}><span>${x}</span></label>`).join("");
-$$(".bk").forEach(b=>b.onclick=()=>{f.hidden=false;ok.hidden=true;if(b.dataset.s)$("#bs").value=b.dataset.s;const r=$("#rn");r.hidden=!b.dataset.roof;r.textContent=b.dataset.roof?RT:"";if(b.dataset.roof)$("#bs").value=SV[2][0];d.showModal()});
+$$(".bk").forEach(b=>b.onclick=()=>{f.hidden=false;ok.hidden=true;if(b.dataset.s)$("#bs").value=b.dataset.s;const r=$("#rn");r.hidden=!b.dataset.roof;r.textContent=b.dataset.roof?RT:"";if(b.dataset.roof)$("#bs").value=SV[2][0];setTimeout(()=>d.showModal(),calm?0:170)});
 $(".x",d).onclick=$("#bc").onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
 f.onsubmit=e=>{e.preventDefault();$("#sum").textContent=`${$("#bs").value}. ${new FormData(f).get("d")}.${$("#rn").hidden?"":" "+RT+"."}`;f.reset();f.hidden=true;ok.hidden=false;$("h2",ok).focus()}})();
 </script></body></html>
