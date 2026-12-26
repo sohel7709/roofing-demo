@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roofing &amp; Property Maintenance Ltd, Southampton roofers</title>
+<meta name="claude:search" content="A sample website for a Southampton roofing company with its own R&amp;PM roof-badge logo. The hero is a slow cinematic glide over 3D terraced rooftops at golden hour behind bold condensed headlines, followed by services, review score, guarantees, areas and a roof quote form, with a call bar on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--sky:#d3e0e8;--paper:#f3f5f4;--ink:#16212a;--mute:#53636f;--clay:#d0632b;--clay2:#a94d1f;--line:#c3d1da}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Archivo,sans-serif;line-height:.92;margin:0;font-weight:900;letter-spacing:.3px}
+h1{font-size:clamp(58px,8.4vw,118px)}
+h2{font-size:clamp(44px,6vw,84px)}
+h3{font-size:clamp(34px,4.2vw,56px)}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;font:700 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn.clay{background:var(--clay);color:#fff}.btn.clay:hover{background:var(--clay2)}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.line{border:2px solid var(--ink);color:var(--ink);background:transparent}
+.sample{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;font-size:13px;font-weight:600;margin-bottom:20px;backdrop-filter:blur(6px)}
+header{position:fixed;inset:0 0 auto 0;z-index:30;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,40px);transition:background .3s,box-shadow .3s}
+header.solid{color:var(--ink);background:rgba(243,245,244,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;flex:none}
+.word{display:flex;flex-direction:column;line-height:1}
+.word b{font:900 25px/1 "Big Shoulders Display",sans-serif;letter-spacing:.6px}
+.word i{font:600 12px Archivo,sans-serif;font-style:normal;color:#ffb48a;letter-spacing:.2px;margin-top:4px}
+.tel{display:inline-flex;align-items:center;gap:10px;background:var(--clay);color:#fff;text-decoration:none;min-height:48px;padding:0 18px;font:800 22px "Big Shoulders Display",sans-serif;letter-spacing:.6px;white-space:nowrap}
+.tel small{font:500 13px Archivo,sans-serif;opacity:.7;letter-spacing:0}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#1b2836;overflow:hidden}
+#sky{position:absolute;inset:0}
+#sky canvas{display:block;width:100%;height:100%}
+#sky .fb{position:absolute;inset:0;background:linear-gradient(180deg,#1b2836 0%,#3d4d63 45%,#c98a5e 75%,#f3b77a 100%)}
+#sky.gl .fb{display:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,30,.55) 0%,rgba(15,22,30,.05) 35%,rgba(15,22,30,.15) 60%,rgba(15,22,30,.82) 100%);pointer-events:none}
+.hero .in{position:relative;z-index:2;padding:120px clamp(20px,5vw,72px) 64px;max-width:1100px}
+.hero .kicker{color:#ffd2b3}
+.hero h1{text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.hero .tag{color:#fff}
+.hero .stats div span{color:#e6d9cf}
+.hero .btn.line{border-color:#fff;color:#fff}
+.kicker{font-weight:700;color:var(--clay);margin-bottom:16px;font-size:18px}
+.tag{font:800 26px/1.1 "Big Shoulders Display",sans-serif;margin-top:22px;max-width:18em;letter-spacing:.3px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:30px 0 30px}
+.stats div b{display:block;font:900 54px/1 "Big Shoulders Display",sans-serif}
+.stats div span{font-size:15px;color:var(--mute)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.svc{padding:100px clamp(20px,5vw,72px);background:var(--paper)}
+.svc>h2{max-width:11em;margin-bottom:46px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.grid article{background:#fff;padding:30px 26px}
+.grid svg{width:46px;height:46px;color:var(--clay);margin-bottom:14px}
+.grid h3{font-size:clamp(30px,2.8vw,40px)}
+.grid p{color:var(--mute);margin-top:12px;font-size:17px}
+.grid ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;color:var(--mute);font-size:16px}
+.grid li{padding-left:18px;position:relative}
+.grid li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--clay)}
+.rev{background:var(--clay);color:#fff;padding:90px clamp(20px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.rev .score{font:900 clamp(140px,22vw,300px)/.8 "Big Shoulders Display",sans-serif;letter-spacing:-2px}
+.rev p{font-size:20px;color:#fbe3dc;max-width:26em;margin-top:18px}
+.rev a{color:#fff;font-weight:700}
+.rev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;margin:0;align-items:baseline}
+.rev dt{font:900 44px/1 "Big Shoulders Display",sans-serif}
+.rev dd{margin:0;color:#fbe3dc}
+.g{padding:90px clamp(20px,5vw,72px)}
+.g h2{max-width:10em;margin-bottom:40px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:26px 0;border-top:2px solid var(--ink)}
+.row:last-child{border-bottom:2px solid var(--ink)}
+.row h3{font-size:clamp(30px,3.6vw,48px)}
+.row p{color:var(--mute);font-size:18px;align-self:center}
+.areas{background:var(--ink);color:#fff;padding:90px clamp(20px,5vw,72px)}
+.areas h2{margin-bottom:12px}
+.areas>p{color:#9fb0bc;font-size:18px;margin-bottom:36px}
+.pc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#33424e}
+.pc div{background:var(--ink);padding:24px 20px}
+.pc b{display:block;font:900 64px/1 "Big Shoulders Display",sans-serif}
+.pc span{color:#9fb0bc}
+.quote{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;padding:90px clamp(20px,5vw,72px)}
+.quote .call{display:block;font:900 clamp(48px,6vw,80px)/1 "Big Shoulders Display",sans-serif;color:var(--clay);text-decoration:none;margin-top:28px}
+.quote .side p{color:var(--mute);font-size:18px;margin-top:16px;max-width:26em}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:17px Archivo,sans-serif;padding:12px 2px;min-height:50px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);width:100%;border-radius:0}
+textarea{min-height:90px;resize:vertical}
+form .btn{grid-column:1/-1}
+.done{grid-column:1/-1;background:#fff;border-left:5px solid var(--clay);padding:14px 16px}
+footer{background:var(--ink);color:#9fb0bc;padding:50px clamp(20px,5vw,72px) 120px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:30px;font-size:15px}
+footer .logo{color:#fff}
+footer .ftag{font:800 30px/1.05 "Big Shoulders Display",sans-serif;color:#fff;margin-top:18px;max-width:12em}
+footer b{color:#fff}
+.mbar{display:none}
+@media(max-width:900px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .rev,.quote{grid-template-columns:minmax(0,1fr)}
+ .pc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row{grid-template-columns:minmax(0,1fr);gap:8px}
+ footer{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ header{padding:10px 14px}
+ .hero .in{padding:110px 18px 40px}
+ .mark{width:38px;height:38px}
+ .tel{font-size:19px;padding:0 14px;min-height:44px}.tel .num{display:none}.tel small{font:700 15px Archivo,sans-serif;opacity:1}
+ .word b{font-size:17px;max-width:9.5em;line-height:1}.word i{display:none}
+ .stats div b{font-size:44px}
+ form{grid-template-columns:minmax(0,1fr)}
+ .sample{font-size:12px;padding:5px 9px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 0 env(safe-area-inset-bottom);background:var(--ink)}
+ .mbar .btn{min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="rpm" viewBox="0 0 48 48"><rect width="48" height="48" fill="#16212a"/><path d="M6 22 24 8l18 14" fill="none" stroke="#d0632b" stroke-width="5" stroke-linejoin="miter"/><text x="24" y="40" text-anchor="middle" font-family="Big Shoulders Display,Archivo,sans-serif" font-weight="900" font-size="17" fill="#fff" letter-spacing=".5">R&amp;PM</text></symbol>
+</defs></svg>
+<header id="hdr">
+ <a class="logo" href="#top"><svg class="mark" aria-hidden="true"><use href="#rpm"/></svg><span class="word"><b>Roofing &amp; Property Maintenance</b><i>Southampton roofers since 1999</i></span></a>
+ <a class="tel" href="tel:+442380420888"><small>Call</small><span class="num">023 8042 0888</span></a>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+ <div id="sky"><div class="fb"></div></div>
+ <div class="in">
+  <div class="sample">Sample site by Buildsoft. The rooftops are a 3D illustration.</div>
+  <p class="kicker">Roofing &amp; Property Maintenance Ltd</p>
+  <h1>Southampton's roofs, from ridge to gutter</h1>
+  <p class="tag">Sound roofs for Southampton since 1999.</p>
+  <div class="stats">
+   <div><b>9.93/10</b><span>on Checkatrade</span></div>
+   <div><b>616</b><span>customer reviews</span></div>
+   <div><b>10 yrs</b><span>workmanship guarantee</span></div>
+  </div>
+  <div class="ctas"><a class="btn clay" href="tel:+442380420888">Call 023 8042 0888</a><a class="btn line" href="#quote">Request a quote</a></div>
+ </div>
+</section>
+
+<section class="svc" id="services">
+ <h2>Everything above your head, and a bit below it</h2>
+ <div class="grid"><article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M4 24 24 8l20 16M10 22v18h28V22"/></svg><h3>Slate and tile, repaired or replaced</h3><p>Slipped, cracked and missing tiles put right, or a full slate or tile re-roof when it's time.</p><ul><li>Leak repairs and slipped tiles</li><li>Complete re-roofs</li><li>Dry ridge and dry verge systems</li></ul></article><article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M18 4h12v10H18zM16 14h16v28H16z"/></svg><h3>Chimneys, repointed and sealed</h3><p>Chimney repointing, flashing, cowls and caps to keep rain and birds out.</p></article><article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32v28H8zM24 10v28M8 24h32"/></svg><h3>Velux, dormers and sun tunnels</h3><p>New roof windows and sun tunnels fitted, and leaking ones fixed.</p></article><article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h40l-4 8H8zM36 20v22"/></svg><h3>Gutters and fascias</h3><p>uPVC gutters, fascias and downpipes, with the manufacturer's 15-year guarantee.</p></article><article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h36v6H6zM10 24v16M38 24v16"/></svg><h3>Flat roofs</h3><p>Extensions, garages and balconies, plus conservatory roof conversions.</p></article><article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h40v28H4zM4 19h40M4 28h40M16 10v9M32 10v9M24 19v9M10 28v10M38 28v10"/></svg><h3>Brickwork, drives and drains</h3><ul><li>House and chimney repointing</li><li>Garden walls and brickwork</li><li>Block paving, gravel drives and patios</li><li>Blocked underground drains cleared</li></ul></article></div>
+</section>
+
+<section class="rev" id="reviews">
+ <div>
+  <div class="score">9.93</div>
+  <p>Out of 10, from 616 reviews left by customers on Checkatrade since 2011. <a href="https://www.checkatrade.com/trades/roofingandpropertymaintenanceltd">Read them on Checkatrade</a></p>
+ </div>
+ <dl>
+  <dt>30</dt><dd>reviews in the last 12 months</dd>
+  <dt>15 yrs</dt><dd>on Checkatrade, since November 2011</dd>
+  <dt>30+ yrs</dt><dd>in the roofing trade</dd>
+ </dl>
+</section>
+
+<section class="g">
+ <h2>Guaranteed in writing</h2>
+ <div class="row"><h3>10 years</h3><p>Our own workmanship guarantee on the roofing work we do.</p></div>
+ <div class="row"><h3>15 years</h3><p>Manufacturer's guarantee on uPVC gutters, fascias and downpipes.</p></div>
+ <div class="row"><h3>Check-ups</h3><p>Book a 6 or 12-monthly roof check-up and catch problems before they leak.</p></div>
+</section>
+
+<section class="areas" id="areas">
+ <h2>Working across Southampton</h2>
+ <p>Recent jobs in these postcodes.</p>
+ <div class="pc">
+  <div><b>SO19</b><span>Sholing, Woolston, Thornhill</span></div>
+  <div><b>SO15</b><span>Shirley, Freemantle, Millbrook</span></div>
+  <div><b>SO30</b><span>Hedge End, West End, Botley</span></div>
+  <div><b>SO23</b><span>Winchester</span></div>
+ </div>
+</section>
+
+<section class="quote" id="quote">
+ <div class="side">
+  <h2>Ask for a roof quote</h2>
+  <p>Tell us what's happening and we'll call you back to arrange a visit. Leaking right now? Ring us.</p>
+  <a class="call" href="tel:+442380420888">023 8042 0888</a>
+ </div>
+ <form id="qf" novalidate>
+  <label>Your name<input id="q-name" name="name" autocomplete="name"></label>
+  <label>Phone number<input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+  <label>Postcode<input id="q-pc" name="postcode" autocomplete="postal-code"></label>
+  <label>What needs doing<select id="q-job" name="job"><option>Leak or slipped tiles</option><option>Full re-roof</option><option>Flat roof</option><option>Chimney</option><option>Velux or roof window</option><option>Gutters and fascias</option><option>Brickwork or repointing</option><option>Driveway or patio</option><option>Something else</option></select></label>
+  <label class="full">Anything we should know<textarea id="q-notes" name="notes"></textarea></label>
+  <button class="btn clay" type="submit">Request my quote</button>
+  <div class="done" id="qdone" hidden aria-live="polite"></div>
+ </form>
+</section>
+</main>
+
+<footer>
+ <div><a class="logo" href="#top"><svg class="mark" aria-hidden="true"><use href="#rpm"/></svg><span class="word"><b>Roofing &amp; Property Maintenance</b></span></a><p class="ftag">Sound roofs for Southampton since 1999.</p></div>
+ <div><b>Call</b><br>023 8042 0888<br><br><b>Based in</b><br>Southampton, Hampshire</div>
+ <div><b>Roofing &amp; Property Maintenance Ltd</b><br>Company no. 03863407<br>VAT no. 235279203<br><br>Sample website by Buildsoft. The rooftops are a 3D illustration.</div>
+</footer>
+<div class="mbar"><a class="btn clay" href="tel:+442380420888">Call now</a><a class="btn ink" href="#quote">Get a quote</a></div>
+
+<script>
+{
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+const f=document.getElementById('qf'),done=document.getElementById('qdone');
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.elements.name.value.trim(),p=f.elements.phone.value.trim();done.hidden=false;
+ if(!n||!p){done.textContent='Add your name and phone number so we can call you back.';return}
+ done.textContent=`Thanks, ${n}. This is a sample form, so nothing was sent. On the live site your request goes straight to the office.`;f.reset()});
+}
+</script>
+<script type="module" src="./js/sky.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

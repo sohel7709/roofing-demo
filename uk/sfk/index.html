@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFK Home Improvements, builders in Coventry and Warwickshire</title>
+<meta name="description" content="Extensions, loft and garage conversions, refurbishments, structural repairs, roofing and driveways in Coventry and Warwickshire. 9.93 out of 10 from 257 Checkatrade reviews.">
+<meta name="claude:search" content="A sample website for SFK Home Improvements, a Coventry builder, made by Buildsoft. Blueprint cobalt and brick red. A 3D house in the hero has its rear extension drawn as a glowing blueprint wireframe that then builds itself course by course into a lit brick and glass extension, with a See it built replay and drag to turn. Project types strip with line drawings, a huge Checkatrade score of 9.93, three build steps on a dimension line, areas around Coventry and a quote form, with a call bar on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<style>
+:root{
+ --cobalt:#1d4fd8;--cobalt-deep:#1438a6;--navy:#0b1a46;--ink:#0f1b3d;--muted:#4a5778;
+ --paper:#f3f6fc;--line:#cfdaf4;--brick:#b0442a;--brick-deep:#8e321b;--white:#fff;
+ --pad:clamp(20px,5vw,72px);--max:1320px;
+ --disp:'Anybody',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffb199;outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5.2vw,64px);font-weight:800;font-variation-settings:'wdth' 72}
+h3{font-size:22px;font-weight:750;font-variation-settings:'wdth' 85;line-height:1.1}
+p{margin:0}
+
+/* sample note */
+.sample{background:var(--navy);color:#c9d6ff;font-size:13.5px;line-height:1.4;padding:8px var(--pad);text-align:center}
+.sample b{color:#fff;font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(243,246,252,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark{width:46px;height:46px;flex:none}
+.word{display:flex;flex-direction:column;line-height:1}
+.word b{font-family:var(--disp);font-weight:850;font-variation-settings:'wdth' 78;font-size:27px;letter-spacing:.02em;color:var(--cobalt)}
+.word span{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ink);margin-top:3px}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:12px 12px;border-radius:6px}
+nav a:hover{background:#e3eafb}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:6px;font:700 16px/1.1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.brick{background:var(--brick);color:#fff}
+.btn.brick:hover{background:var(--brick-deep)}
+.btn.cobalt{background:var(--cobalt);color:#fff}
+.btn.cobalt:hover{background:var(--cobalt-deep)}
+.btn.ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.hcall{margin-left:8px}
+.hcall .long{font-variant-numeric:tabular-nums}
+.hcall .short{display:none}
+
+/* hero */
+.hero{position:relative;color:#fff;background-color:var(--cobalt);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+ background-image:
+  linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 78% 40%,rgba(29,79,216,0) 30%,rgba(11,32,110,.75) 100%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;min-height:min(780px,calc(100svh - 110px));gap:0}
+.hcopy{padding:64px 0 72px;position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,6.6vw,96px);font-weight:860;font-variation-settings:'wdth' 66;line-height:.92;letter-spacing:-.005em;max-width:9.5ch}
+.hero h1 .ln{display:block}
+.hero h1 .thin{font-weight:500;font-variation-settings:'wdth' 66;color:#bcd0ff}
+.lede{margin-top:26px;font-size:clamp(17px,1.5vw,19px);max-width:34em;color:#e4ebff}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.rate{display:inline-flex;align-items:center;gap:14px;margin-top:34px;text-decoration:none;color:#fff;padding:10px 16px 10px 10px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(10,30,110,.35);min-height:48px}
+.rate:hover{border-color:#fff}
+.rate .num{font-family:var(--disp);font-weight:850;font-variation-settings:'wdth' 100;font-size:28px;line-height:1;background:#fff;color:var(--cobalt);padding:8px 10px;border-radius:5px}
+.rate small{display:block;font-size:14.5px;line-height:1.3;color:#dfe7ff}
+.rate small b{color:#fff}
+
+.stage{position:relative;height:100%;min-height:560px;margin-right:calc(var(--pad) * -1)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;outline:none}
+.stage.grab canvas{cursor:grabbing}
+.fallback{position:absolute;inset:8% 6% 14% 4%;display:flex;align-items:center;justify-content:center}
+.fallback svg{width:100%;height:100%}
+.stage.gl .fallback{display:none}
+.tblock{position:absolute;right:var(--pad);bottom:28px;z-index:3;display:grid;grid-template-columns:auto auto;border:1.5px solid rgba(255,255,255,.75);background:rgba(13,40,140,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:13.5px;line-height:1.25}
+.tblock>div{padding:9px 12px;border-right:1px solid rgba(255,255,255,.4)}
+.tblock .tt{grid-column:1/-1;border-right:0;border-bottom:1px solid rgba(255,255,255,.4);font-family:var(--disp);font-weight:750;font-variation-settings:'wdth' 80;font-size:16px}
+.tblock .hint{color:#c9d7ff;display:flex;align-items:center}
+.replay{appearance:none;border:0;background:#fff;color:var(--cobalt);font:700 15px/1 var(--body);padding:0 16px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.replay:hover{background:#ffe9e2;color:var(--brick-deep)}
+.replay svg{width:16px;height:16px}
+.stage.nogl .hint{display:none}
+
+/* project strip */
+.work{padding:96px 0 84px}
+.whead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:end;margin-bottom:40px}
+.whead p{color:var(--muted);max-width:34em}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(258px,296px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 22px;scroll-padding-left:var(--pad);
+ scrollbar-color:var(--cobalt) #dde5f7;scrollbar-width:thin}
+@media (min-width:1420px){.strip{padding-left:calc((100vw - var(--max)) / 2 + var(--pad));scroll-padding-left:calc((100vw - var(--max)) / 2 + var(--pad))}}
+.job{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column}
+.job .draw{aspect-ratio:4/3;background-color:#eef3fe;background-image:linear-gradient(#dbe5fb 1px,transparent 1px),linear-gradient(90deg,#dbe5fb 1px,transparent 1px);background-size:16px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:18px}
+.job .draw svg{width:100%;height:100%;fill:none;stroke:var(--cobalt);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.job .draw svg .b{fill:var(--brick);stroke:var(--brick-deep)}
+.job .draw svg .d{stroke-dasharray:4 5;stroke-width:1.5}
+.job .txt{padding:18px 20px 22px}
+.job p{font-size:15.5px;color:var(--muted);margin-top:8px}
+.also{margin-top:26px;font-size:15.5px;color:var(--muted)}
+.also b{color:var(--ink)}
+
+/* reviews */
+.reviews{background:#fff;border-block:1px solid var(--line);padding:96px 0}
+.rgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 64px;align-items:end}
+.big{font-family:var(--disp);font-weight:860;font-variation-settings:'wdth' 118;font-size:clamp(104px,19vw,272px);line-height:.8;letter-spacing:-.045em;color:var(--cobalt);display:flex;align-items:flex-start}
+.big sup{font-size:.26em;letter-spacing:0;color:var(--brick);font-variation-settings:'wdth' 90;margin:.18em 0 0 .12em;line-height:1}
+.rsub{margin-top:26px;font-size:19px;max-width:30em}
+.rsub a{color:var(--cobalt);font-weight:700}
+.bars{display:grid;gap:18px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-weight:600}
+.bar span{font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 90;font-size:22px;color:var(--cobalt)}
+.bar i{grid-column:1/-1;height:8px;background:#e3eafb;border-radius:4px;overflow:hidden;display:block}
+.bar i::after{content:"";display:block;height:100%;width:var(--v);background:linear-gradient(90deg,var(--cobalt),#4c7bff)}
+.bars .note{font-size:14px;color:var(--muted)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:64px}
+.quotes figure{margin:0;padding:26px 24px 22px;border-left:4px solid var(--brick);background:var(--paper)}
+.quotes figure:nth-child(2){transform:translateY(28px)}
+.quotes blockquote{margin:0;font-family:var(--disp);font-weight:650;font-variation-settings:'wdth' 88;font-size:22px;line-height:1.22}
+.quotes figcaption{margin-top:14px;font-size:14.5px;color:var(--muted)}
+.rlink{margin-top:64px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* steps */
+.how{padding:100px 0 96px}
+.how h2{max-width:18ch}
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--cobalt)}
+.steps li{position:relative;padding:0 32px 0 0}
+.steps li::before{content:"";position:absolute;left:27px;top:13px;width:2px;height:30px;background:var(--cobalt)}
+.steps .n{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--cobalt);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:850;font-variation-settings:'wdth' 90;font-size:24px;color:var(--cobalt)}
+.steps li:last-child .n{background:var(--brick);border-color:var(--brick);color:#fff}
+.steps h3{margin-top:22px}
+.steps p{margin-top:10px;color:var(--muted);max-width:26em}
+.steps a{color:var(--cobalt);font-weight:700}
+
+/* areas */
+.areas{background:var(--navy);color:#fff;padding:96px 0;overflow:hidden}
+.agrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.plan{max-width:520px;width:100%;justify-self:center}
+.plan svg{width:100%;height:auto}
+.areas p{color:#cdd8ff;margin-top:20px;max-width:32em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.chips li{font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 95;font-size:20px;padding:8px 14px;border:1.5px solid #6f8fff;border-radius:6px;color:#fff}
+.areas .small{font-size:14.5px;color:#9fb2ea}
+
+/* quote */
+.quote{padding:100px 0}
+.qgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.qside{background:var(--cobalt);color:#fff;padding:44px 36px;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:24px 24px}
+.qside h2{font-size:clamp(34px,4vw,52px)}
+.qside p{margin-top:16px;color:#e1e9ff}
+.contact{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:4px}
+.contact a,.contact span{display:flex;flex-direction:column;padding:10px 0;text-decoration:none;min-height:44px;border-top:1px solid rgba(255,255,255,.3)}
+.contact small{font-size:13.5px;color:#c4d3ff}
+.contact b{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+form{padding:44px 40px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
+label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:15px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:500 16px/1.3 var(--body);color:var(--ink);background:var(--paper);border:1.5px solid #b9c8ec;border-radius:6px;padding:12px 14px;min-height:50px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(29,79,216,.2);background:#fff}
+form .btn{grid-column:1/-1;justify-self:start}
+.done{grid-column:1/-1;padding:14px 16px;border-radius:6px;background:#e7eefe;border:1px solid #b9c8ec;font-weight:600}
+.fineprint{grid-column:1/-1;font-size:14px;color:var(--muted)}
+
+/* footer */
+footer{background:var(--navy);color:#cdd8ff;padding:64px 0 40px;border-top:6px solid var(--cobalt)}
+.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:36px;font-size:15.5px}
+footer .logo{color:#fff}
+footer .word b{color:#fff}
+footer .word span{color:#cdd8ff}
+.ftag{margin-top:16px;font-family:var(--disp);font-weight:700;font-variation-settings:'wdth' 80;font-size:22px;color:#fff}
+footer b{color:#fff}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.fbase{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#9fb2ea}
+
+.mbar{display:none}
+
+@media (max-width:1020px){
+ nav{display:none}
+ .hcall{margin-left:auto}
+ .hgrid{grid-template-columns:1fr;min-height:0}
+ .hcopy{padding:48px 0 8px}
+ .hero h1{max-width:12ch}
+ .stage{min-height:0;height:min(560px,78vw);margin:0 calc(var(--pad) * -1)}
+ .whead,.rgrid,.agrid{grid-template-columns:1fr}
+ .qgrid{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .fgrid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+ .quotes{grid-template-columns:1fr}
+ .quotes figure:nth-child(2){transform:none}
+ .steps{grid-template-columns:1fr;gap:34px}
+ .steps::before{display:none}
+ .steps li:not(:last-child)::after{content:"";position:absolute;left:27px;top:56px;bottom:-34px;width:2px;background:var(--cobalt)}
+ .steps li{padding:0 0 0 80px}
+ .steps li::before{display:none}
+ .steps .n{position:absolute;left:0;top:0}
+ .steps h3{margin-top:12px}
+}
+@media (max-width:600px){
+ body{font-size:16.5px;padding-bottom:76px}
+ .sample{text-align:left;font-size:13px}
+ .hbar{min-height:64px;gap:12px}
+ .mark{width:40px;height:40px}
+ .word b{font-size:23px}
+ .word span{font-size:12px}
+ .hcall{padding:10px 14px}
+ .hcall .long{display:none}
+ .hcall .short{display:inline}
+ .hcopy{padding:36px 0 4px}
+ .hero h1{font-size:clamp(44px,13.4vw,60px)}
+ .lede{margin-top:20px}
+ .hcta .btn{flex:1 1 100%}
+ .rate{margin-top:26px}
+ .stage{height:460px}
+ .tblock{left:var(--pad);right:var(--pad);bottom:16px;grid-template-columns:1fr auto}
+ .tblock .tt{font-size:15px}
+ .work,.how,.quote{padding:68px 0}
+ .reviews,.areas{padding:68px 0}
+ .strip{grid-auto-columns:78vw}
+ .quotes{margin-top:40px}
+ .quotes blockquote{font-size:20px}
+ .rlink{margin-top:36px}
+ .rlink .btn{flex:1 1 100%}
+ .qside{padding:34px 22px}
+ form{grid-template-columns:1fr;padding:30px 22px}
+ form .btn{justify-self:stretch}
+ .fgrid{grid-template-columns:1fr}
+ footer .fgrid a:not(.logo){display:inline-block;padding:10px 0}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,26,70,.96);border-top:1px solid rgba(255,255,255,.15)}
+ .mbar .btn{min-height:50px;padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){.btn,.replay{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="sfkmark" viewBox="0 0 48 48">
+   <rect x="35" y="27" width="11" height="15" fill="#b0442a"/>
+   <path d="M35 31.5h11M35 36.5h11M40.5 27v4.5M38 31.5v5M43 31.5v5M40.5 36.5V42" stroke="#8e321b" stroke-width="1" fill="none"/>
+   <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M2.5 19.5 20 6l17.5 13.5"/>
+    <path d="M5 18v24M35 18v24"/>
+    <path d="M14 23H8v6.5h6V36H8"/>
+    <path d="M23 23h-6v13M17 29.5h5"/>
+    <path d="M26 23v13M32 23l-6 7 6 6"/>
+   </g>
+   <path d="M2 45.5h44M2 43.5v4M46 43.5v4" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  </symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></symbol>
+ </defs>
+</svg>
+
+<div class="sample" role="note"><b>Sample website by Buildsoft</b> for SFK Home Improvements. It is a design preview, not the company's live site.</div>
+
+<header>
+ <div class="wrap hbar">
+  <a class="logo" href="#top" aria-label="SFK Home Improvements, home">
+   <svg class="mark" style="color:var(--cobalt)" aria-hidden="true"><use href="#sfkmark"/></svg>
+   <span class="word"><b>SFK</b><span>Home Improvements</span></span>
+  </a>
+  <nav aria-label="Main">
+   <a href="#work">What we build</a>
+   <a href="#reviews">Reviews</a>
+   <a href="#areas">Areas</a>
+   <a href="#quote">Free estimate</a>
+  </nav>
+  <a class="btn brick hcall" href="tel:+442476712232" aria-label="Call SFK on 024 7671 2232"><svg aria-hidden="true"><use href="#phone"/></svg><span class="long">024 7671 2232</span><span class="short" aria-hidden="true">Call</span></a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+ <div class="wrap hgrid">
+  <div class="hcopy">
+   <h1 id="h1"><span class="ln">From first drawing</span><span class="ln thin">to final brick.</span></h1>
+   <p class="lede">SFK Home Improvements plans and builds house extensions, loft and garage conversions and full refurbishments across Coventry and Warwickshire. Over 20 years' experience, and estimates are free.</p>
+   <div class="hcta">
+    <a class="btn brick" href="#quote">Get a free estimate</a>
+    <a class="btn ghost" href="tel:+442476712232"><svg aria-hidden="true"><use href="#phone"/></svg>Call 024 7671 2232</a>
+   </div>
+   <a class="rate" href="https://www.checkatrade.com/trades/sfkhomeimprovementsltd" target="_blank" rel="noopener">
+    <span class="num">9.93</span>
+    <small><b>out of 10 on Checkatrade</b><br>from 257 reviews</small>
+   </a>
+  </div>
+  <div class="stage" id="stage">
+   <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 420 260" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round">
+     <path d="M40 220h340" stroke-width="2.5"/>
+     <path d="M60 220V110l90-62 90 62v110"/>
+     <path d="M48 118 150 48l102 70"/>
+     <path d="M80 140h34v38H80zM186 140h34v38h-34zM130 162h40v58h-40z" stroke-width="1.6"/>
+     <path d="M240 220v-82h120v82" stroke="#ffb199"/>
+     <path d="M232 138h136" stroke="#ffb199"/>
+     <path d="M262 220v-62h76v62M300 158v62" stroke="#ffb199" stroke-width="1.6"/>
+     <path d="M240 240h120M240 234v12M360 234v12" stroke-width="1.2" stroke-dasharray="3 4"/>
+    </svg>
+   </div>
+   <div class="tblock">
+    <div class="tt">Rear extension, single storey</div>
+    <div class="hint">Drag to turn the house</div>
+    <button class="replay" id="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1"/></svg>See it built</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+ <div class="wrap whead">
+  <h2 id="work-h">Jobs SFK takes on, from a garden wall to a whole house</h2>
+  <p>Every project starts as a plan. These are the kinds of work SFK lists on its Checkatrade profile and its own site. Swipe or scroll along the strip.</p>
+ </div>
+ <div class="strip" role="list" aria-label="Types of project">
+  <article class="job" role="listitem">
+   <div class="draw"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M14 96h132"/><path d="M24 96V50l38-26 38 26v46"/><path d="M18 54 62 22l44 32"/><rect class="b" x="100" y="62" width="44" height="34"/><path d="M98 60h48"/><path d="M40 62h14v14H40zM70 62h14v14H70z"/><path d="M108 70h28v26" stroke="#fff"/></svg></div>
+   <div class="txt"><h3>House extensions</h3><p>More room on the ground floor, tied into the house you already have.</p></div>
+  </article>
+  <article class="job" role="listitem">
+   <div class="draw"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M14 96h132"/><path d="M30 96V56h100v40"/><path d="M22 60 80 16l58 44"/><path class="b" d="M84 40h30v16H84z"/><path d="M84 40 99 30l15 10" /><path d="M48 70h16v14H48zM96 70h16v14H96z"/><path class="d" d="M42 56 80 28l38 28"/></svg></div>
+   <div class="txt"><h3>Loft conversions</h3><p>Turning the roof space into a proper room you can use every day.</p></div>
+  </article>
+  <article class="job" role="listitem">
+   <div class="draw"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M14 96h132"/><path d="M34 96V48h92v48"/><path d="M28 50h104"/><rect class="b" x="44" y="58" width="72" height="38"/><path d="M58 66h44v20H58z" stroke="#fff"/><path d="M80 66v20" stroke="#fff"/><path class="d" d="M44 58h72v38"/></svg></div>
+   <div class="txt"><h3>Garage conversions</h3><p>A garage turned into a room you will actually use, such as a gym or an office.</p></div>
+  </article>
+  <article class="job" role="listitem">
+   <div class="draw"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M14 96h132"/><path d="M22 30h116"/><path d="M22 30v66M138 30v66"/><rect class="b" x="40" y="30" width="80" height="14"/><path d="M48 44v52M112 44v52"/><path class="d" d="M60 50h40v46H60z"/><path d="M56 37h48" stroke="#fff"/></svg></div>
+   <div class="txt"><h3>Knock-throughs</h3><p>Opening up the wall between rooms, with steels where the structure needs them.</p></div>
+  </article>
+  <article class="job" role="listitem">
+   <div class="draw"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M14 96h132"/><path d="M22 96V24h116v72"/><path d="M36 60h60v36H36z"/><rect class="b" x="36" y="56" width="60" height="6"/><path d="M104 44h22v52h-22z"/><path d="M44 30h40v16H44z"/><path d="M52 66v24M66 66v24M80 66v24"/></svg></div>
+   <div class="txt"><h3>Refurbishments</h3><p>Kitchens, renovation projects and whole-house refurbishments.</p></div>
+  </article>
+  <article class="job" role="listitem">
+   <div class="draw"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M14 96h132"/><path d="M26 96V22h108v74"/><path d="M26 40h108M26 58h108M26 76h108M56 22v18M96 22v18M40 40v18M80 40v18M120 40v18M56 58v18M96 58v18M40 76v20M80 76v20M120 76v20"/><path class="b" d="M70 46l8 10-6 8 9 12-5 6" stroke-width="3" fill="none" stroke="#b0442a"/><circle cx="104" cy="66" r="3"/><circle cx="48" cy="48" r="3"/></svg></div>
+   <div class="txt"><h3>Structural repairs</h3><p>Brick and concrete repairs, wall tie replacements and structural steels.</p></div>
+  </article>
+  <article class="job" role="listitem">
+   <div class="draw"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M14 96h132"/><path d="M34 96V58h92v38"/><path d="M20 62 80 20l60 42"/><path d="M38 52 80 23l42 29M52 42h56M66 32h28"/><rect class="b" x="18" y="60" width="124" height="7"/><path d="M24 70h112" /><path d="M128 70v18"/></svg></div>
+   <div class="txt"><h3>Roofing</h3><p>Roof work, plus fascias, soffits and guttering.</p></div>
+  </article>
+  <article class="job" role="listitem">
+   <div class="draw"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M58 22h44l40 74H18z"/><path d="M50 36h60M42 51h76M33 67h94M25 82h110"/><path d="M76 22l-6 14M88 36l-4 15M66 51l-4 16M96 67l-3 15M72 82l-2 14"/><path class="b" d="M58 22h44v6H58z"/></svg></div>
+   <div class="txt"><h3>Driveways and patios</h3><p>Block paving, resin, tarmac, concrete and permeable paving.</p></div>
+  </article>
+ </div>
+ <div class="wrap"><p class="also"><b>Also:</b> garden studios, demolition, brickwork, carpentry, plastering, landscaping and commercial maintenance.</p></div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="rev-h">
+ <div class="wrap">
+  <div class="rgrid">
+   <div>
+    <h2 id="rev-h" class="big" aria-label="9.93 out of 10">9.93<sup>/10</sup></h2>
+    <p class="rsub">from 257 reviews on <a href="https://www.checkatrade.com/trades/sfkhomeimprovementsltd" target="_blank" rel="noopener">Checkatrade</a>, where SFK has been a member since May 2015.</p>
+   </div>
+   <div class="bars" aria-label="Score breakdown">
+    <div class="bar">Quality of work <span>9.96</span><i style="--v:99.6%"></i></div>
+    <div class="bar">Reliability <span>9.92</span><i style="--v:99.2%"></i></div>
+    <div class="bar">Communication <span>9.92</span><i style="--v:99.2%"></i></div>
+    <p class="note">Scores as shown on SFK's Checkatrade profile, December 2026.</p>
+   </div>
+  </div>
+  <div class="quotes">
+   <figure><blockquote>“Steve was excellent, good communication, fantastic workmanship.”</blockquote><figcaption>Verified reviewer, garage to gym conversion, LE12</figcaption></figure>
+   <figure><blockquote>“Stephen and his team have been brilliant - excellent time keeping.”</blockquote><figcaption>Rachel C, kitchen refurbishment, CV5</figcaption></figure>
+   <figure><blockquote>“It's good to find a local builder you can rely on.”</blockquote><figcaption>Verified reviewer, building work, CV5</figcaption></figure>
+  </div>
+  <div class="rlink">
+   <a class="btn cobalt" href="https://www.checkatrade.com/trades/sfkhomeimprovementsltd" target="_blank" rel="noopener">Read all 257 reviews on Checkatrade</a>
+  </div>
+ </div>
+</section>
+
+<section class="how" aria-labelledby="how-h">
+ <div class="wrap">
+  <h2 id="how-h">How a build gets going</h2>
+  <ol class="steps">
+   <li><div class="n">1</div><h3>Enquire</h3><p>Call <a href="tel:+442476712232">024 7671 2232</a> or send the form below with your postcode and the job you have in mind.</p></li>
+   <li><div class="n">2</div><h3>Site visit and quote</h3><p>Arrange a visit so the job can be looked at properly and priced. Estimates are free.</p></li>
+   <li><div class="n">3</div><h3>Build</h3><p>Agree a start date, and the work gets under way.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="areas" id="areas" aria-labelledby="areas-h">
+ <div class="wrap agrid">
+  <div class="plan" aria-hidden="true">
+   <svg viewBox="0 0 400 400" fill="none">
+    <g stroke="#3a5bd0" stroke-width="1"><path d="M0 50h400M0 100h400M0 150h400M0 200h400M0 250h400M0 300h400M0 350h400M50 0v400M100 0v400M150 0v400M200 0v400M250 0v400M300 0v400M350 0v400" opacity=".35"/></g>
+    <circle cx="200" cy="200" r="172" stroke="#6f8fff" stroke-width="1.5" stroke-dasharray="6 7"/>
+    <circle cx="200" cy="200" r="92" stroke="#fff" stroke-width="2"/>
+    <circle cx="200" cy="200" r="92" fill="#1d4fd8" opacity=".35"/>
+    <path d="M200 182v36M182 200h36" stroke="#fff" stroke-width="2"/>
+    <rect x="192" y="192" width="16" height="16" fill="#b0442a"/>
+    <text x="200" y="250" fill="#fff" font-family="Anybody, sans-serif" font-weight="800" font-size="26" text-anchor="middle" style="font-variation-settings:'wdth' 80">Coventry</text>
+    <text x="200" y="48" fill="#9fb2ea" font-family="Hanken Grotesk, sans-serif" font-weight="600" font-size="16" text-anchor="middle">Warwickshire</text>
+    <g stroke="#fff" stroke-width="1.6"><path d="M354 318v42"/><path d="M354 318l-8 18h16z" fill="#fff"/></g>
+    <text x="354" y="380" fill="#fff" font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="14" text-anchor="middle">N</text>
+   </svg>
+  </div>
+  <div>
+   <h2 id="areas-h">Based in Coventry, working across Warwickshire</h2>
+   <p>SFK is based in Coventry and covers the surrounding areas, including Warwickshire. Recent Checkatrade reviews come from jobs in these postcodes:</p>
+   <ul class="chips" aria-label="Postcodes from recent reviews"><li>CV3</li><li>CV4</li><li>CV5</li><li>LE12</li></ul>
+   <p class="small">Not sure if you're in the area? Give your postcode in the form and SFK will let you know.</p>
+  </div>
+ </div>
+</section>
+
+<section class="quote" id="quote" aria-labelledby="quote-h">
+ <div class="wrap">
+  <div class="qgrid">
+   <div class="qside">
+    <h2 id="quote-h">Ask for a free estimate</h2>
+    <p>Tell SFK what you're planning. A short description is plenty to start with.</p>
+    <ul class="contact">
+     <li><a href="tel:+442476712232"><small>Office</small><b>024 7671 2232</b></a></li>
+     <li><a href="tel:+447583694440"><small>Mobile</small><b>07583 694440</b></a></li>
+     <li><a href="mailto:info@sfk-homeimprovements.co.uk"><small>Email</small><b>info@sfk-homeimprovements.co.uk</b></a></li>
+     <li><span><small>Address</small><b>8 Frilsham Way, Coventry CV5 9LH</b></span></li>
+    </ul>
+   </div>
+   <form id="qf" novalidate>
+    <label>Your name<input id="q-name" name="name" autocomplete="name" required></label>
+    <label>Phone number<input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    <label>Postcode<input id="q-postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters"></label>
+    <label>Type of job
+     <select id="q-job" name="job">
+      <option>House extension</option><option>Loft conversion</option><option>Garage conversion</option><option>Knock-through</option><option>Refurbishment</option><option>Structural repair</option><option>Roofing</option><option>Driveway or patio</option><option>Something else</option>
+     </select>
+    </label>
+    <label class="full">Notes<textarea id="q-notes" name="notes" placeholder="For example: single-storey kitchen extension at the back, roughly 4 metres deep"></textarea></label>
+    <button class="btn brick" type="submit">Send my enquiry</button>
+    <div class="done" id="qdone" hidden aria-live="polite"></div>
+    <p class="fineprint">This is a sample form on a preview site, so nothing you type here is sent.</p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div>
+    <a class="logo" href="#top"><svg class="mark" style="color:#fff" aria-hidden="true"><use href="#sfkmark"/></svg><span class="word"><b>SFK</b><span>Home Improvements</span></span></a>
+    <p class="ftag">From first drawing to final brick.</p>
+   </div>
+   <div>
+    <b>Call</b><br><a href="tel:+442476712232">024 7671 2232</a><br><a href="tel:+447583694440">07583 694440</a><br><br>
+    <b>Email</b><br><a href="mailto:info@sfk-homeimprovements.co.uk">info@sfk-homeimprovements.co.uk</a>
+   </div>
+   <div>
+    <b>SFK Home Improvements Ltd</b><br>8 Frilsham Way, Coventry CV5 9LH<br>Company no. 09526558<br><br>
+    <a href="https://www.checkatrade.com/trades/sfkhomeimprovementsltd" target="_blank" rel="noopener">SFK on Checkatrade</a>
+   </div>
+  </div>
+  <div class="fbase"><span>© 2026 SFK Home Improvements Ltd</span><span>Sample website by Buildsoft. The 3D house is an illustration.</span></div>
+ </div>
+</footer>
+
+<div class="mbar"><a class="btn brick" href="tel:+442476712232"><svg aria-hidden="true"><use href="#phone"/></svg>Call SFK</a><a class="btn cobalt" href="#quote">Free estimate</a></div>
+
+<script>
+{
+const f=document.getElementById('qf'),done=document.getElementById('qdone');
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.elements.name.value.trim(),p=f.elements.phone.value.trim();done.hidden=false;
+ if(!n||!p){done.textContent='Add your name and phone number so SFK can call you back.';(n?f.elements.phone:f.elements.name).focus();return}
+ done.textContent=`Thanks, ${n}. This is a sample form, so nothing was sent. On the live site your enquiry would go straight to SFK.`;f.reset()});
+}
+</script>
+<script type="module" src="./js/scene.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

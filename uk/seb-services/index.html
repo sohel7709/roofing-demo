@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seb-Services Cleaning, Brighton and Hove</title>
+<meta name="claude:search" content="A sample website for Seb-Services, a Brighton and Hove cleaning company. Real-looking 3D soap bubbles drift through a sea-blue hero and move away from the pointer, followed by beach-hut stripes, a three-step booking request, a swipeable carousel of cleans, a before and after slider and the Checkatrade score. Bright, playful and rounded, with a call bar on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--sea:#0a64ad;--deep:#074a85;--pink:#ff5e7e;--pink2:#e8405f;--sun:#ffd23f;--foam:#eaf7fc;--ink:#0b1f33;--mute:#4d6274;--line:#cde4ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;margin:0;line-height:.98;letter-spacing:-1.5px}
+h1{font-size:clamp(52px,9vw,128px);font-weight:900}
+h2{font-size:clamp(36px,5vw,64px);font-weight:900}
+h3{font-size:22px;font-weight:800;letter-spacing:-.4px}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 28px;border-radius:999px;font:800 18px Gabarito,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 10px 24px rgba(255,94,126,.4)}
+.btn.white{background:#fff;color:var(--sea)}
+.btn.sea{background:var(--sea);color:#fff}
+.mark{width:44px;height:44px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{display:block;font:900 26px/1 Gabarito,sans-serif;letter-spacing:-.8px}
+.brand i{display:block;font:600 12px Figtree,sans-serif;font-style:normal;opacity:.85;margin-top:3px}
+header{position:absolute;inset:0 0 auto 0;z-index:20;color:#fff;text-shadow:0 2px 12px rgba(4,40,80,.45)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+nav{display:flex;gap:24px;font-weight:700}
+nav a{text-decoration:none;opacity:.9}
+.hcall{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4);text-decoration:none;font:800 18px Gabarito,sans-serif;white-space:nowrap}
+.hero{position:relative;min-height:min(100svh,920px);display:grid;place-items:center;text-align:center;color:#fff;background:linear-gradient(180deg,#0d7fd0,#0a64ad 60%,#074a85);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.hero .in{position:relative;z-index:2;padding:130px 20px 90px;pointer-events:none}
+.hero .in a{pointer-events:auto}
+.rate{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px 6px 6px;font-weight:700;margin-bottom:24px;backdrop-filter:blur(6px)}
+.rate b{background:var(--sun);color:var(--ink);border-radius:999px;padding:3px 12px;font-family:Gabarito}
+.hero h1{max-width:9.5em;margin:0 auto;text-shadow:0 8px 40px rgba(4,40,80,.35)}
+.hero .tag{font:700 clamp(20px,2.4vw,26px) Gabarito,sans-serif;margin:22px auto 0;color:#dff1fd;letter-spacing:-.3px}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.sample{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;font-size:13px;color:#cfe8f8;background:rgba(7,74,133,.6);padding:6px 14px;border-radius:999px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.huts{height:28px;background:repeating-linear-gradient(90deg,var(--pink) 0 60px,#fff 60px 80px,var(--sun) 80px 140px,#fff 140px 160px,#4cc3e8 160px 220px,#fff 220px 240px)}
+section{padding:96px 0}
+.head{max-width:40em;margin-bottom:36px}
+.head p{color:var(--mute);font-size:19px;margin-top:14px}
+/* wizard */
+.wiz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:start}
+.card{background:var(--foam);border-radius:32px;padding:clamp(22px,4vw,40px)}
+.prog{display:flex;gap:8px;margin-bottom:22px}
+.prog span{flex:1;height:8px;border-radius:4px;background:#cde4ef}
+.prog span.on{background:var(--pink)}
+.stepn{font-weight:700;color:var(--pink);margin-bottom:8px}
+.card h3{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choices button{min-height:58px;border-radius:18px;border:2px solid transparent;background:#fff;font:700 17px Figtree,sans-serif;color:var(--ink);cursor:pointer;text-align:left;padding:10px 16px;box-shadow:0 2px 8px rgba(11,31,51,.05)}
+.choices button[aria-pressed=true]{border-color:var(--sea);background:#fff;color:var(--sea)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{font:16px Figtree,sans-serif;padding:12px 16px;min-height:54px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);width:100%}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.back{background:transparent;border:0;font:700 16px Figtree,sans-serif;color:var(--mute);cursor:pointer;min-height:48px;padding:0 6px}
+.done{margin-top:16px;background:#fff;border-left:5px solid var(--pink);border-radius:12px;padding:14px 16px}
+.side .big{font:900 clamp(90px,12vw,150px)/.85 Gabarito,sans-serif;color:var(--pink);letter-spacing:-5px}
+.side p{color:var(--mute);font-size:18px;margin-top:14px}
+/* carousel */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:6px 20px 20px;scrollbar-width:none;max-width:1200px;margin:0 auto}
+.car::-webkit-scrollbar{display:none}
+.car article{flex:0 0 min(78vw,300px);scroll-snap-align:start;border-radius:28px;padding:26px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
+.car svg{width:54px;height:54px}
+.car p{color:rgba(11,31,51,.72);margin-top:8px}
+.carnav{display:flex;gap:10px;justify-content:flex-end;max-width:1200px;margin:0 auto;padding:0 20px 10px}
+.carnav button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:800 20px Gabarito;cursor:pointer}
+/* before/after */
+.ba{background:var(--deep);color:#fff}
+.ba .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:44px;align-items:center}
+.ba p{color:#cfe2f2;font-size:18px;margin-top:14px}
+.slider{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/3;touch-action:pan-y;user-select:none;background:#cfe6f3;box-shadow:0 30px 60px rgba(0,0,0,.3);transform:perspective(1200px) rotateY(-5deg)}
+.slider svg{position:absolute;inset:0;width:100%;height:100%}
+.slider .after{clip-path:inset(0 0 0 var(--x,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff}
+.handle span{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#fff;font:900 22px Gabarito;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lab{position:absolute;top:16px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(11,31,51,.75)}
+.lab.l{left:16px}.lab.r{right:16px;background:var(--pink)}
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.areas div{border-radius:28px;padding:30px;color:var(--ink)}
+.areas b{display:block;font:900 64px/1 Gabarito,sans-serif;letter-spacing:-2px}
+footer{background:var(--ink);color:#a9bdcf;padding:56px 0 120px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:30px;font-size:15px}
+footer .brand{color:#fff}
+footer .ft{font:800 28px/1.1 Gabarito,sans-serif;color:#fff;margin-top:18px;letter-spacing:-.5px}
+footer b{color:#fff}
+.mbar{display:none}
+@media(max-width:960px){
+ nav{display:none}
+ .wiz,.ba .wrap{grid-template-columns:minmax(0,1fr)}
+ footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .brand b{font-size:22px}.mark{width:38px;height:38px}
+ .hcall{font-size:16px;padding:0 14px}
+ .hero .in{padding:110px 16px 100px}
+ .fields,.areas{grid-template-columns:minmax(0,1fr)}
+ .choices button{font-size:15px;padding:8px 12px}
+ section{padding:64px 0}
+ .slider{transform:none}
+ .sample{bottom:84px;font-size:12px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -6px 20px rgba(11,31,51,.1)}
+ .mbar .btn{min-height:52px;padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="bub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#bfe9ff"/><stop offset="1" stop-color="#ff9bb0"/></radialGradient>
+ <symbol id="seb" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="url(#bub)"/><circle cx="22" cy="22" r="20" fill="none" stroke="#fff" stroke-width="2"/><path d="M22 10l2.8 8.2L33 21l-8.2 2.8L22 32l-2.8-8.2L11 21l8.2-2.8z" fill="#ff5e7e"/><circle cx="14" cy="13" r="3" fill="#fff" opacity=".9"/></symbol>
+</defs></svg>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#seb"/></svg><span><b>Seb-Services</b><i>Cleaning, Brighton and Hove</i></span></a>
+  <nav aria-label="Main"><a href="#book">Book</a><a href="#cleans">Cleans</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a></nav>
+  <a class="hcall" href="tel:+447463280108">07463 280108</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <div id="stage"></div>
+ <div class="in">
+  <span class="rate"><b>9.8/10</b>300+ Checkatrade reviews</span>
+  <h1>Spotless homes, Brighton and Hove</h1>
+  <p class="tag">End of tenancy, deep cleans, carpets, windows and more.</p>
+  <div class="ctas"><a class="btn pink" href="#book">Request a booking</a><a class="btn white" href="tel:+447463280108">Call 07463 280108</a></div>
+ </div>
+ <div class="sample">Sample website by Buildsoft for Seb-Services Cleaning Ltd</div>
+</section>
+<div class="huts" aria-hidden="true"></div>
+
+<section id="book">
+ <div class="wrap wiz">
+  <div class="side">
+   <h2>Book in three quick steps</h2>
+   <p>Tell us what you need and when. We'll get back to you to confirm the price and time.</p>
+  </div>
+  <form class="card" id="wf" novalidate>
+   <div class="prog" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+   <div data-step="1">
+    <p class="stepn">Step 1 of 3</p><h3>Which clean do you need?</h3>
+    <div class="choices" id="c1" role="group" aria-label="Which clean"></div>
+   </div>
+   <div data-step="2" hidden>
+    <p class="stepn">Step 2 of 3</p><h3>Size and date</h3>
+    <div class="fields">
+     <label>Property size<select id="w-size" name="size"><option>Studio or 1 bedroom</option><option>2 bedrooms</option><option>3 bedrooms</option><option>4+ bedrooms</option><option>Office or commercial</option></select></label>
+     <label>Preferred date<input id="w-date" name="date" type="date"></label>
+    </div>
+   </div>
+   <div data-step="3" hidden>
+    <p class="stepn">Step 3 of 3</p><h3>Your details</h3>
+    <div class="fields">
+     <label>Your name<input id="w-name" name="name" autocomplete="name"></label>
+     <label>Phone<input id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+     <label style="grid-column:1/-1">Postcode<input id="w-pc" name="postcode" autocomplete="postal-code"></label>
+    </div>
+   </div>
+   <div class="nav2"><button type="button" class="back" id="back" hidden>Back</button><span></span><button type="submit" class="btn pink" id="next">Next</button></div>
+   <div class="done" id="wdone" hidden aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+<section id="cleans" style="padding-top:20px">
+ <div class="wrap"><div class="head"><h2>Every kind of clean</h2><p>Inside and out, for homes, rentals and businesses.</p></div></div>
+ <div class="carnav"><button type="button" id="prev" aria-label="Previous cleans">&#8592;</button><button type="button" id="nxt" aria-label="More cleans">&#8594;</button></div>
+ <div class="car" id="car" tabindex="0" aria-label="Cleans we do"></div>
+</section>
+
+<section class="ba">
+ <div class="wrap">
+  <div><h2>See the difference</h2><p>Drag across the bay window. On your live site this shows your own before and after photos.</p></div>
+  <div class="slider" id="slider">
+   <svg viewBox="0 0 800 600" aria-hidden="true" id="before"></svg>
+   <svg viewBox="0 0 800 600" aria-hidden="true" class="after" id="after"></svg>
+   <span class="lab l">Before</span><span class="lab r">After</span>
+   <div class="handle"><span>&#8596;</span></div>
+   <input type="range" id="ba-range" min="0" max="100" value="45" aria-label="Before and after slider">
+  </div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="wrap wiz">
+  <div class="side"><div class="big">9.8</div><p>Out of 10 on Checkatrade, from over 300 reviews since 2018.</p></div>
+  <div class="card">
+   <h3>Local, registered and on Checkatrade</h3>
+   <p style="color:var(--mute)">Seb-Services Cleaning Ltd is a registered limited company, VAT registered, and a Checkatrade member since June 2018.</p>
+   <p style="margin-top:18px"><a class="btn sea" href="https://www.checkatrade.com/trades/SebServicesCleaningLtd">Read our reviews</a></p>
+  </div>
+ </div>
+</section>
+
+<section id="areas" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>Both sides of the city</h2><p>Recent jobs across Brighton and Hove.</p></div>
+  <div class="areas">
+   <div style="background:#ffe1e7"><b>BN2</b>Kemptown, Hanover, Whitehawk and Rottingdean</div>
+   <div style="background:#fff3c4"><b>BN3</b>Hove and Aldrington</div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#seb"/></svg><span><b>Seb-Services</b><i>Cleaning, Brighton and Hove</i></span></a><p class="ft">Spotless homes, Brighton and Hove.</p></div>
+  <div><b>Call</b><br>07463 280108<br><br><b>Email</b><br>sebservices.cleaning@gmail.com</div>
+  <div><b>Seb-Services Cleaning Ltd</b><br>Company no. 12921255<br>VAT no. GB699250096<br><br>Sample website by Buildsoft. Bubbles and window scene are illustrations.</div>
+ </div>
+</footer>
+<div class="mbar"><a class="btn pink" href="#book">Book a clean</a><a class="btn sea" href="tel:+447463280108">Call now</a></div>
+
+<script>
+{
+const cleans=["End of tenancy","Regular clean","Deep clean","Office","Carpets and rugs","Windows","Gutters","Pressure washing"];
+const c1=document.getElementById('c1');
+c1.innerHTML=cleans.map((t,i)=>`<button type="button" aria-pressed="${i===0}">${t}</button>`).join('');
+c1.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...c1.children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const f=document.getElementById('wf'),steps=[...f.querySelectorAll('[data-step]')],bars=[...f.querySelectorAll('.prog span')],next=document.getElementById('next'),back=document.getElementById('back'),done=document.getElementById('wdone');
+let s=0;
+const go=n=>{s=n;steps.forEach((el,i)=>el.hidden=i!==s);bars.forEach((b,i)=>b.classList.toggle('on',i<=s));back.hidden=s===0;next.textContent=s===2?'Send booking request':'Next'};
+back.addEventListener('click',()=>go(s-1));
+const d=document.getElementById('w-date'),t=new Date();t.setDate(t.getDate()+1);d.min=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+f.addEventListener('submit',e=>{e.preventDefault();done.hidden=true;
+ if(s<2){go(s+1);return}
+ const n=f.elements.name.value.trim(),p=f.elements.phone.value.trim();done.hidden=false;
+ if(!n||!p){done.textContent='Add your name and phone so we can confirm your booking.';return}
+ const c=c1.querySelector('[aria-pressed=true]').textContent,when=d.value?new Date(d.value+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'a date to suit you';
+ done.textContent=`Thanks, ${n}. ${c}, ${f.elements.size.value.toLowerCase()}, ${when}. This is a sample, so nothing was sent. On the live site this reaches Seb-Services straight away.`;
+ f.reset();[...c1.children].forEach((x,i)=>x.setAttribute('aria-pressed',i===0));go(0);done.hidden=false});
+const ic={key:"M30 18a10 10 0 1 1-8-9.8M22 18l20 20M34 30l4-4M38 34l4-4",home:"M6 22 24 7l18 15M11 19v22h26V19M20 41V29h8v12",spark:"M24 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z",brief:"M6 16h36v24H6zM17 16v-6h14v6M6 26h36",bnb:"M10 40V18l14-10 14 10v22M18 40v-8h12v8",rug:"M8 10h32v28H8zM14 16h20v16H14z",win:"M8 6h32v36H8zM24 6v36M8 24h32",cons:"M6 24 24 8l18 16v18H6zM6 24h36M24 8v34",gut:"M4 12h40l-4 8H8zM36 20v22",jet:"M6 30h18l6-6h6M36 24l8-4M36 24h8M36 24l8 4M10 30v10h12"};
+const cols=['#ffe1e7','#fff3c4','#dff3fb','#e6f6e8','#ffe9d6'];
+const svc=[["key","End of tenancy","Move-out cleans for tenants, landlords and agents."],["home","Regular cleaning","Weekly or fortnightly home cleans."],["spark","Deep cleans","Top to bottom, inside cupboards and appliances."],["brief","Offices","Offices and workplaces cleaned."],["bnb","Airbnb and pre-tenancy","Ready for the next guest or tenant."],["rug","Carpets and rugs","Carpet and rug cleaning."],["win","Windows","Window cleaning."],["cons","Conservatories","Roofs, frames and glass."],["gut","Gutters","Gutter cleaning and clearance."],["jet","Pressure washing","Driveways, patios and paths."]];
+const car=document.getElementById('car');
+car.innerHTML=svc.map(([i,h,p],n)=>`<article style="background:${cols[n%5]}"><svg viewBox="0 0 48 48" fill="none" stroke="#0b1f33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ic[i]}"/></svg><div><h3>${h}</h3><p>${p}</p></div></article>`).join('');
+const step=()=>car.querySelector('article').offsetWidth+16;
+document.getElementById('prev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('nxt').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')car.scrollBy({left:step()});if(e.key==='ArrowLeft')car.scrollBy({left:-step()})});
+const scene=dirty=>`
+<defs><linearGradient id="sky${dirty}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dirty?'#8d9aa0':'#7cc4ee'}"/><stop offset="1" stop-color="${dirty?'#b7b49f':'#dff3fb'}"/></linearGradient>
+<linearGradient id="wall${dirty}" x1="0" x2="1"><stop offset="0" stop-color="${dirty?'#d8d2c2':'#fbfaf6'}"/><stop offset="1" stop-color="${dirty?'#c5bea9':'#eef1f2'}"/></linearGradient>
+<filter id="grime${dirty}"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .85 -.25"/></filter></defs>
+<rect width="800" height="600" fill="url(#wall${dirty})"/>
+<path d="M150 120h500l60 40v380H90V160z" fill="${dirty?'#c9c2ad':'#ffffff'}"/>
+<path d="M150 120h500l60 40H90z" fill="${dirty?'#a9a18b':'#e4ecef'}"/>
+<path d="M120 180h160v320H120z" fill="url(#sky${dirty})"/><path d="M310 180h180v320H310z" fill="url(#sky${dirty})"/><path d="M520 180h160v320H520z" fill="url(#sky${dirty})"/>
+<path d="M120 420h560v80H120z" fill="${dirty?'#6f8a86':'#1f7fc2'}" opacity=".9"/>
+<circle cx="600" cy="250" r="34" fill="${dirty?'#d4cfb0':'#fff6c4'}" opacity="${dirty?.5:1}"/>
+${dirty?'':'<path d="M140 200l60 0-80 80zM330 200l70 0-90 90zM540 200l50 0-70 70z" fill="#fff" opacity=".45"/>'}
+<g fill="none" stroke="${dirty?'#b3ab94':'#ffffff'}" stroke-width="16"><path d="M120 180h160v320H120zM310 180h180v320H310zM520 180h160v320H520z"/></g>
+<g stroke="${dirty?'#a39b84':'#dfe7ea'}" stroke-width="6"><path d="M120 330h160M310 330h180M520 330h160"/></g>
+<rect x="70" y="500" width="660" height="34" rx="4" fill="${dirty?'#b4ad97':'#ffffff'}"/>
+${dirty?`<rect x="120" y="180" width="560" height="320" filter="url(#grime${dirty})" opacity=".9"/><path d="M160 190c4 40-6 70 0 110M420 190c6 50-4 80 2 130M640 190c-2 40 6 60 0 100" stroke="#7d735f" stroke-width="3" opacity=".45" fill="none"/>`:
+`<g fill="#fff"><path d="M250 230l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M460 400l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M650 300l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g>`}
+<g transform="translate(560 470)"><rect width="70" height="34" rx="6" fill="${dirty?'#8a7f69':'#ff5e7e'}"/></g>`;
+document.getElementById('before').innerHTML=scene(1);document.getElementById('after').innerHTML=scene(0);
+const sl=document.getElementById('slider'),r=document.getElementById('ba-range');const upd=()=>sl.style.setProperty('--x',r.value+'%');r.addEventListener('input',upd);upd();
+}
+</script>
+<script type="module" src="./js/scene.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

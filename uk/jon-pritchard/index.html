@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jon Pritchard Ltd, loft conversions in Bristol</title>
+<meta name="description" content="Loft conversions, en-suites and VELUX windows for Bristol homes. Rated 5.0 from 87 reviews on Which? Trusted Traders. Call 0117 982 6596.">
+<meta name="claude:search" content="A sample website for Jon Pritchard Ltd, a Bristol loft conversion company, with a roofline JP monogram. A 3D row of pastel Bristol terraces on a hill where the middle house's roof lifts to show a converted loft bedroom, a VELUX, dormer and hip-to-gable roof explainer, services drawn as a pastel terrace, Which? score, Bristol neighbourhoods and a quote form, with a call bar on phones.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 22 24 6l18 16v20H6z' fill='%23B8195A' stroke='%23B8195A' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M19 22v11q0 5-5 5-2.6 0-4-2.5M25 38V22h5q5 0 5 5t-5 5h-5' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<style>
+:root{
+ color-scheme:light;
+ --paper:#FFFCF7;--ink:#24213B;--mute:#5E5A73;--line:#E7E0D6;
+ --rasp:#B8195A;--rasp-d:#94114A;--rasp-l:#F6C4D5;
+ --mint:#BFE6D2;--butter:#FBE49C;--sky:#BEDCF3;--peach:#F9CBB0;--lilac:#D9CCF1;
+ --display:"Unbounded",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.02em;line-height:1.04;font-weight:800}
+h1{font-size:clamp(44px,7.2vw,104px);letter-spacing:-.035em;line-height:.98}
+h2{font-size:clamp(32px,4.4vw,60px)}
+h3{font-size:clamp(20px,1.8vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font:700 17px/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.primary{background:var(--rasp);color:#fff;box-shadow:0 6px 0 var(--rasp-d)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--rasp-d)}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 3px 0 var(--rasp-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--butter)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,252,247,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.solid{border-bottom-color:var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand .mark{width:46px;height:46px;flex:none}
+.brand .word{display:flex;flex-direction:column;line-height:1}
+.brand b{font:800 19px/1 var(--display);letter-spacing:-.02em}
+.brand i{font:600 13px/1 var(--body);font-style:normal;color:var(--rasp);margin-top:6px}
+nav.main{display:flex;gap:4px}
+nav.main a{text-decoration:none;font-weight:600;font-size:16px;padding:12px 14px;border-radius:999px}
+nav.main a:hover{background:var(--butter)}
+.tel{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap}
+.tel .ico{width:34px;height:34px;border-radius:50%;background:var(--rasp);display:grid;place-items:center}
+.tel .ico svg{width:17px;height:17px}
+.tel span{display:flex;flex-direction:column;line-height:1.05}
+.tel small{font-size:12px;opacity:.75;font-weight:500}
+.tel strong{font:700 17px/1.1 var(--body);letter-spacing:.01em}
+
+/* hero */
+.hero{position:relative;padding:clamp(18px,3vw,40px) 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 18% 0;background:linear-gradient(180deg,#DDEEFB 0%,#EEF6FC 45%,var(--paper) 100%);z-index:-1}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;column-gap:clamp(10px,2vw,30px);align-items:center}
+.htext{grid-column:1;grid-row:1;align-self:end}
+.hmeta{grid-column:1;grid-row:2;align-self:start;padding-bottom:40px}
+.hmeta .ctas{margin-top:30px}
+.stage{grid-column:2;grid-row:1/3}
+.sample{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;margin-bottom:22px}
+.sample::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rasp)}
+.hero h1{max-width:8.5ch}
+.lede{font-size:clamp(18px,1.5vw,21px);color:var(--mute);margin-top:24px;max-width:31em}
+.lede strong{color:var(--ink);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.which{display:inline-flex;align-items:center;gap:14px;margin-top:30px;text-decoration:none;padding:10px 16px 10px 10px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.which .score{font:800 26px/1 var(--display);background:var(--butter);border-radius:12px;padding:10px 11px}
+.which .stars{display:flex;gap:2px;color:var(--rasp)}
+.which .stars svg{width:16px;height:16px}
+.which small{display:block;font-size:14px;color:var(--mute);line-height:1.35;margin-top:3px}
+.which:hover{border-color:var(--ink)}
+.stage{position:relative;height:min(76vh,700px);min-height:460px;margin-right:calc(-1 * clamp(20px,4vw,48px))}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 45%,#000 74%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 45%,#000 74%,transparent 100%);cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .8s}
+.stage canvas.dragging{cursor:grabbing}
+.stage.gl canvas{opacity:1}
+.stage .fallback{position:absolute;inset:6% 4% 6% 4%;display:grid;place-items:end center}
+.stage .fallback svg{width:100%;height:auto;max-height:100%}
+.stage.gl .fallback{display:none}
+.stage-ui{position:absolute;left:0;right:clamp(20px,4vw,48px);bottom:22px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;pointer-events:none}
+.stage-ui>*{pointer-events:auto}
+.loftbtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 16px/1 var(--body);cursor:pointer;box-shadow:0 10px 30px -10px rgba(36,33,59,.6)}
+.loftbtn .lamp{width:22px;height:22px;border-radius:50%;background:#4a4664;position:relative;transition:background .4s,box-shadow .4s}
+.loftbtn[aria-pressed="true"] .lamp{background:#FFC46B;box-shadow:0 0 0 5px rgba(255,196,107,.25),0 0 18px #FFC46B}
+.hint{font-size:14px;font-weight:500;color:var(--mute);background:rgba(255,255,255,.85);border-radius:999px;padding:8px 14px}
+.stage:not(.gl) .hint,.stage:not(.gl) .loftbtn{display:none}
+
+/* accreditation strip */
+.strip{background:var(--ink);color:#fff}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;padding-top:22px;padding-bottom:22px}
+.strip p{font-size:16px;opacity:.85}
+.strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.strip li{font-weight:600;font-size:15px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px}
+
+section.block{padding:clamp(72px,10vw,130px) 0}
+.intro{max-width:40em;color:var(--mute);font-size:19px;margin-top:18px}
+
+/* roof explainer */
+.ways{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,80px);align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;width:max-content;max-width:100%}
+.tabs button{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:transparent;font:600 16px/1 var(--body);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--rasp);color:#fff}
+.tabs button:not([aria-selected="true"]):hover{background:var(--butter)}
+.waytext{margin-top:28px;min-height:9.5em}
+.waytext h3{margin-bottom:12px}
+.waytext p{color:var(--mute);max-width:30em}
+.waytext .src{font-size:14px;margin-top:14px}
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--sky);border-radius:28px;padding:clamp(16px,2.4vw,30px)}
+.diagrams figure{margin:0;background:#F4FAFE;border-radius:18px;padding:14px 12px 12px}
+.diagrams figcaption{font-size:14px;font-weight:600;color:var(--mute);text-align:center;margin-top:6px}
+.diagrams svg{width:100%;height:auto}
+.diagrams .key{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:500}
+.diagrams .key span{display:inline-flex;align-items:center;gap:8px}
+.diagrams .key i{width:16px;height:16px;border-radius:4px;display:inline-block}
+
+/* services terrace */
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.terrace{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;align-items:end}
+.house{position:relative;padding:118px clamp(18px,2vw,28px) 36px;background:var(--c);clip-path:polygon(0 70px,50% 0,100% 70px,100% 100%,0 100%);min-height:490px;display:flex;flex-direction:column}
+.house:nth-child(2){min-height:520px}
+.house:nth-child(3){min-height:550px}
+.house:nth-child(4){min-height:580px}
+.house::after{content:"";position:absolute;left:50%;bottom:0;width:48px;height:76px;margin-left:-24px;border-radius:24px 24px 0 0;background:var(--door)}
+.house .win{position:absolute;top:40px;left:50%;width:34px;height:22px;margin-left:-17px;border-radius:4px;background:#fff;opacity:.85}
+.house h3{margin-bottom:12px}
+.house p{font-size:16.5px;line-height:1.55;color:#3a3652;padding-bottom:84px}
+.house + .house{box-shadow:none}
+.terrace .house:not(:last-child){border-right:6px solid var(--paper)}
+.ground{height:14px;background:var(--ink);border-radius:0 0 8px 8px}
+
+/* process */
+.process{background:var(--butter)}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);counter-reset:s}
+.steps li{counter-increment:s;background:var(--paper);border-radius:22px;padding:26px 24px 28px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font:800 18px/1 var(--display);margin-bottom:20px}
+.steps h3{margin-bottom:10px}
+.steps p{font-size:16.5px;color:var(--mute);line-height:1.55}
+.process .note{margin-top:28px;font-size:15px;color:#5b4f22}
+.process .note a{font-weight:600}
+
+/* reviews */
+.reviews{background:var(--rasp);color:#fff;position:relative;overflow:hidden}
+.rgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.big{font:800 clamp(120px,19vw,250px)/.82 var(--display);letter-spacing:-.05em}
+.big small{font-size:.28em;letter-spacing:-.02em;opacity:.8;margin-left:.1em}
+.rgrid .lead{font-size:20px;margin-top:22px;color:#FFE3EC;max-width:24em}
+.rgrid .lead a{color:#fff;font-weight:700}
+.quotes{display:grid;gap:16px}
+blockquote{margin:0;background:#fff;color:var(--ink);border-radius:22px;padding:24px 26px;position:relative}
+blockquote:nth-child(2){margin-left:clamp(0px,4vw,48px);background:var(--butter)}
+blockquote:nth-child(3){background:var(--mint)}
+blockquote p{font:500 19px/1.45 var(--body)}
+blockquote footer{margin-top:12px;font-size:14.5px;color:var(--mute);font-weight:600}
+.reviews .btn.ghost{margin-top:30px;box-shadow:none}
+
+/* areas */
+.areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips li{list-style:none;font:700 clamp(16px,1.5vw,20px)/1 var(--display);letter-spacing:-.01em;padding:14px 18px;border-radius:14px 14px 4px 4px;background:var(--c);position:relative}
+.chips{padding:0;margin:0}
+.areas .small{margin-top:22px;font-size:16px;color:var(--mute)}
+.skyline{margin-top:28px;width:100%;height:auto}
+
+/* contact */
+.contact{background:#fff;border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px)}
+.cside p{color:var(--mute);margin-top:18px;max-width:26em}
+.bigtel{display:inline-flex;margin-top:28px;font:800 clamp(28px,3.4vw,44px)/1 var(--display);letter-spacing:-.03em;color:var(--rasp);text-decoration:none;padding:6px 0;border-bottom:4px solid var(--rasp-l)}
+.bigtel:hover{border-bottom-color:var(--rasp)}
+.cinfo{margin-top:30px;display:grid;gap:14px;font-size:16.5px}
+.cinfo b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+form{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:15.5px}
+label.full,.fbtn,.done{grid-column:1/-1}
+input,select,textarea{font:500 16px/1.4 var(--body);color:var(--ink);background:#fff;border:1.5px solid #CFC7BC;border-radius:14px;padding:13px 14px;min-height:52px;width:100%}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%2324213B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:42px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rasp);box-shadow:0 0 0 4px var(--rasp-l)}
+.fbtn{justify-self:start}
+.done{border-radius:16px;padding:16px 18px;background:var(--mint);font-weight:500}
+.done.err{background:var(--rasp-l)}
+
+/* footer */
+.foot{background:var(--ink);color:#E9E6F5;padding:64px 0 56px}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+.foot .brand b{color:#fff}
+.foot .brand i{color:var(--rasp-l)}
+.foot p,.foot li{font-size:15.5px;line-height:1.65}
+.foot a{color:#fff}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot .tag{margin-top:18px;color:#C7C2DC;max-width:22em}
+.foot .by{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);font-size:14px;color:#B9B3D1;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* phone bar */
+.mbar{display:none}
+
+@media (max-width:1020px){
+ nav.main{display:none}
+ .hgrid{grid-template-columns:1fr}
+ .htext,.hmeta,.stage{grid-column:1;grid-row:auto}
+ .stage{order:2;margin-top:8px}
+ .hmeta{order:3}
+ .hmeta{padding-bottom:28px}
+ .hero h1{max-width:10ch}
+ .stage{margin:0 calc(-1 * clamp(20px,4vw,48px));height:min(64vh,560px);min-height:400px}
+ .stage-ui{right:0}
+ .ways,.rgrid,.areas,.cgrid{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .terrace{grid-template-columns:1fr 1fr;row-gap:28px}
+ .terrace .house:nth-child(2){border-right:0}
+ .house,.house:nth-child(n){min-height:430px}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .hbar{min-height:64px}
+ .brand .mark{width:40px;height:40px}
+ .brand b{font-size:16px}
+ .brand i{font-size:12px;margin-top:5px}
+ .tel{padding:0 14px 0 6px;min-height:46px}
+ .tel span small{display:none}
+ .tel strong{font-size:0}
+ .tel strong::after{content:"Call";font-size:16px}
+ .sample{margin-bottom:16px;font-size:12.5px}
+ .lede{margin-top:18px}
+ .ctas{margin-top:4px}
+ .ctas .btn{flex:1 1 100%}
+ .which{margin-top:22px}
+ .stage{height:420px;min-height:0}
+ .stage-ui{bottom:14px;gap:8px}
+ .hint{font-size:13px;padding:6px 12px}
+ .tabs{width:100%;border-radius:20px}
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px}
+ .tabs button{padding:0 4px;font-size:14.5px}
+ .diagrams{grid-template-columns:1fr 1fr;gap:10px;padding:12px;border-radius:20px}
+ .diagrams figure{padding:10px 6px 8px;border-radius:14px}
+ .diagrams figcaption{font-size:13px}
+ .waytext{min-height:0}
+ .terrace{grid-template-columns:1fr;row-gap:22px;margin-top:40px}
+ .terrace .house:not(:last-child){border-right:0}
+ .house,.house:nth-child(n){min-height:0;padding:104px 22px 30px}
+ .steps{grid-template-columns:1fr}
+ blockquote:nth-child(2){margin-left:0}
+ form{grid-template-columns:1fr;padding:20px;border-radius:22px}
+ .fbtn{justify-self:stretch}
+ .fgrid{grid-template-columns:1fr}
+ .foot{padding-bottom:110px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,252,247,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .mbar .btn{min-height:52px;padding:0 12px;box-shadow:none}
+ .mbar .btn.ghost{box-shadow:inset 0 0 0 2px var(--ink)}
+ .mbar .btn.primary:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="jp" viewBox="0 0 48 48">
+  <path d="M6 22 24 6l18 16v20H6z" fill="#B8195A" stroke="#B8195A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="31.5" y="6" width="5" height="9" rx="1" fill="#FBE49C"/>
+  <path d="M19 22v11q0 5-5 5-2.6 0-4-2.5M25 38V22h5q5 0 5 5t-5 5h-5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+ </symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+ <symbol id="star" viewBox="0 0 20 20"><path d="m10 1.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="currentColor"/></symbol>
+</svg>
+
+<header id="hdr">
+ <div class="wrap hbar">
+  <a class="brand" href="#top" aria-label="Jon Pritchard, loft conversions, Bristol. Back to top">
+   <svg class="mark" aria-hidden="true"><use href="#jp"/></svg>
+   <span class="word"><b>Jon Pritchard</b><i>Loft conversions, Bristol</i></span>
+  </a>
+  <nav class="main" aria-label="Main">
+   <a href="#ways">Loft types</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a><a href="#quote">Free quote</a>
+  </nav>
+  <a class="tel" href="tel:+441179826596" aria-label="Call 0117 982 6596">
+   <span class="ico"><svg aria-hidden="true"><use href="#phone"/></svg></span>
+   <span><small>Call the office</small><strong>0117 982 6596</strong></span>
+  </a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hgrid">
+  <div class="htext">
+   <p class="sample">Sample redesign by Buildsoft, not the live site</p>
+   <h1>Helping you move&nbsp;up.</h1>
+   <p class="lede">Loft conversions for Bristol homes: <strong>dormers, hip-to-gable lofts, en-suites and VELUX windows</strong>, designed and built by the team on Bedminster Road.</p>
+  </div>
+  <div class="hmeta">
+   <div class="ctas">
+    <a class="btn primary" href="#quote">Get a free quote</a>
+    <a class="btn ghost" href="tel:+441179826596"><svg aria-hidden="true"><use href="#phone"/></svg>0117 982 6596</a>
+   </div>
+   <a class="which" href="https://trustedtraders.which.co.uk/businesses/jon-pritchard-ltd/" target="_blank" rel="noopener">
+    <span class="score">5.0</span>
+    <span><span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+    <small>87 reviews on Which? Trusted Traders</small></span>
+   </a>
+  </div>
+  <div class="stage" id="stage">
+   <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 600 340"><path d="M0 330 600 250v90H0z" fill="#9FD1A9"/>
+     <g stroke="#24213B" stroke-width="3" stroke-linejoin="round">
+      <path d="M40 320V170l55-46 55 46v138z" fill="#BEDCF3"/><path d="M150 308V158l55-46 55 46v136z" fill="#F6C4D5"/><path d="M260 294V146l55-46 55 46v134z" fill="#FBE49C"/><path d="M370 280V134l55-46 55 46v132z" fill="#BFE6D2"/><path d="M480 266V122l55-46 55 46v130z" fill="#F9CBB0"/>
+     </g>
+     <rect x="296" y="200" width="38" height="66" rx="19" fill="#B8195A"/>
+    </svg>
+   </div>
+   <canvas id="scene" aria-label="3D illustration of a row of pastel Bristol terraced houses on a hill. The middle house's roof lifts to show a converted loft bedroom with a VELUX window."></canvas>
+   <div class="stage-ui">
+    <button class="loftbtn" id="loftbtn" type="button" aria-pressed="false"><span class="lamp" aria-hidden="true"></span><span id="loftlbl">Open the loft</span></button>
+    <span class="hint">Drag to turn the street</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="strip">
+ <div class="wrap">
+  <p>Bristol loft conversion specialists, from the office at 24–26 Bedminster Road.</p>
+  <ul aria-label="Memberships">
+   <li>Which? Trusted Trader</li><li>Federation of Master Builders</li><li>VELUX Certified Installer</li>
+  </ul>
+ </div>
+</div>
+
+<section class="block" id="ways">
+ <div class="wrap ways">
+  <div>
+   <h2>Three ways up into your loft</h2>
+   <p class="intro">Every house is different. Pick a type to see how it changes the roof, from the side and from the street.</p>
+   <div class="tabs" role="tablist" aria-label="Loft conversion types">
+    <button role="tab" id="t-velux" aria-selected="true" aria-controls="waytext" data-way="velux">VELUX only</button>
+    <button role="tab" id="t-dormer" aria-selected="false" aria-controls="waytext" data-way="dormer" tabindex="-1">Rear dormer</button>
+    <button role="tab" id="t-hip" aria-selected="false" aria-controls="waytext" data-way="hip" tabindex="-1">Hip-to-gable</button>
+   </div>
+   <div class="waytext" id="waytext" role="tabpanel" aria-live="polite">
+    <h3 id="w-title">VELUX only</h3>
+    <p id="w-body">The simplest conversion opens up the loft you already have, with new steel beams and VELUX windows set into the slope. It works best where the roof has a high ridge.</p>
+   </div>
+  </div>
+  <div class="diagrams">
+   <figure>
+    <svg viewBox="0 0 280 200" role="img" aria-labelledby="d1t"><title id="d1t">Roof seen from the side</title>
+     <rect x="40" y="120" width="200" height="72" fill="#F9CBB0" stroke="#24213B" stroke-width="3"/>
+     <rect x="70" y="140" width="34" height="34" rx="3" fill="#fff" stroke="#24213B" stroke-width="2.5"/><rect x="176" y="140" width="34" height="34" rx="3" fill="#fff" stroke="#24213B" stroke-width="2.5"/>
+     <polygon id="side-roof" points="" fill="#FBE49C" stroke="#B8195A" stroke-width="5" stroke-linejoin="round"/>
+     <line x1="22" y1="120" x2="258" y2="120" stroke="#24213B" stroke-width="3"/>
+     <rect id="side-velux" x="0" y="0" width="22" height="8" rx="2" fill="#BEDCF3" stroke="#24213B" stroke-width="2"/>
+     <path d="M248 192h-226" stroke="#24213B" stroke-width="3"/>
+    </svg>
+    <figcaption>From the side</figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 280 200" role="img" aria-labelledby="d2t"><title id="d2t">Roof seen from the street</title>
+     <rect x="40" y="120" width="200" height="72" fill="#BFE6D2" stroke="#24213B" stroke-width="3"/>
+     <rect x="60" y="140" width="30" height="34" rx="3" fill="#fff" stroke="#24213B" stroke-width="2.5"/><rect x="130" y="150" width="24" height="42" rx="11" fill="#B8195A"/><rect x="190" y="140" width="30" height="34" rx="3" fill="#fff" stroke="#24213B" stroke-width="2.5"/>
+     <polygon id="front-roof" points="" fill="#FBE49C" stroke="#B8195A" stroke-width="5" stroke-linejoin="round"/>
+     <line x1="40" y1="34" x2="40" y2="192" stroke="#24213B" stroke-width="3" stroke-dasharray="5 5"/>
+     <text x="48" y="28" font-family="Figtree,sans-serif" font-size="15" font-weight="600" fill="#5E5A73">next door</text>
+     <path d="M262 192h-232" stroke="#24213B" stroke-width="3"/>
+    </svg>
+    <figcaption>From the street</figcaption>
+   </figure>
+   <div class="key"><span><i style="background:#FBE49C;border:2px solid #B8195A"></i>Loft space</span><span><i style="background:#BEDCF3;border:2px solid #24213B"></i>VELUX window</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="services" style="padding-top:0">
+ <div class="wrap">
+  <div class="svc-head">
+   <h2>What we build</h2>
+   <p class="intro" style="margin-top:0;max-width:30em">Lofts first and foremost, plus the rooms and fittings that go with them.</p>
+  </div>
+  <div class="terrace">
+   <article class="house" style="--c:var(--sky);--door:var(--ink)"><span class="win" aria-hidden="true"></span>
+    <h3>Loft conversions</h3>
+    <p>Dormer, hip-to-gable and VELUX lofts for terraced, semi-detached and detached houses. We check whether you need planning permission and handle the notices and applications.</p>
+   </article>
+   <article class="house" style="--c:var(--rasp-l);--door:var(--rasp)"><span class="win" aria-hidden="true"></span>
+    <h3>Bathrooms and en-suites</h3>
+    <p>An en-suite built into the new loft, so the extra bedroom comes with its own bathroom.</p>
+   </article>
+   <article class="house" style="--c:var(--butter);--door:#2F7D62"><span class="win" aria-hidden="true"></span>
+    <h3>VELUX windows</h3>
+    <p>As VELUX Certified Installers we fit new and replacement roof windows, blinds and skylights, with or without a loft conversion, and finish the plastering and making good ourselves.</p>
+   </article>
+   <article class="house" style="--c:var(--mint);--door:#3B5BA5"><span class="win" aria-hidden="true"></span>
+    <h3>Stairs and storage</h3>
+    <p>A staircase that suits the landing below, and built-in storage to make the most of the new room.</p>
+   </article>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+ </div>
+</section>
+
+<section class="block process">
+ <div class="wrap">
+  <h2>How your loft comes together</h2>
+  <ol class="steps">
+   <li><h3>Free consultation</h3><p>We visit, look at the roof and talk through what you want the space for.</p></li>
+   <li><h3>Design and planning</h3><p>Plans are drawn to building regulations. We check permitted development and deal with any planning application.</p></li>
+   <li><h3>Build</h3><p>We aim to finish building work in 6 to 12 weeks, and most lofts take around 8. You can follow progress in the customer app.</p></li>
+   <li><h3>Sign-off</h3><p>A building control inspector visits three times during the build, and you receive a final certificate at the end.</p></li>
+  </ol>
+  <p class="note">Smaller lofts can take less time. Every project is quoted individually.</p>
+ </div>
+</section>
+
+<section class="block reviews" id="reviews">
+ <div class="wrap rgrid">
+  <div>
+   <p class="big" aria-label="5.0 out of 5">5.0<small>/5</small></p>
+   <p class="lead">From 87 reviews on <a href="https://trustedtraders.which.co.uk/businesses/jon-pritchard-ltd/" target="_blank" rel="noopener">Which? Trusted Traders</a>.</p>
+   <a class="btn ghost" href="https://trustedtraders.which.co.uk/businesses/jon-pritchard-ltd/" target="_blank" rel="noopener">Read the reviews on Which?</a>
+  </div>
+  <div class="quotes">
+   <blockquote><p>“Highly recommended, very smooth operation and kept informed every step of the way.”</p><footer>Customer in Bristol, Which? review, April 2026</footer></blockquote>
+   <blockquote><p>“The team we had at the house were probably the politest and least intrusive we've ever had.”</p><footer>Catherine R, Totterdown</footer></blockquote>
+   <blockquote><p>“The project was completed a week ahead of schedule due to how well it was planned.”</p><footer>Stephen S, Stoke Bishop</footer></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="areas">
+ <div class="wrap areas">
+  <div>
+   <h2>Lofts all over Bristol</h2>
+   <p class="intro">Recent customers include homes in these neighbourhoods. Which? reviews come from across Bristol, South Gloucestershire and North Somerset.</p>
+   <p class="small">Not sure if we cover your street? Call <a href="tel:+441179826596">0117 982 6596</a>.</p>
+  </div>
+  <div>
+   <ul class="chips">
+    <li style="--c:var(--rasp-l)">Totterdown</li><li style="--c:var(--butter)">Bedminster</li><li style="--c:var(--mint)">Southville</li><li style="--c:var(--sky)">Easton</li><li style="--c:var(--peach)">Eastville</li><li style="--c:var(--lilac)">St Andrews</li><li style="--c:var(--mint)">Stoke Bishop</li>
+   </ul>
+   <svg class="skyline" viewBox="0 0 640 210" aria-hidden="true"><circle cx="74" cy="46" r="22" fill="#FBE49C"/><g stroke="#24213B" stroke-width="2.5" stroke-linejoin="round"><path d="M40 200.0V120.0l28.0 -24 28.0 24V200.0z" fill="#F6C4D5"/><rect x="50" y="136.0" width="12" height="16" rx="2" fill="#fff"/><rect x="74" y="136.0" width="12" height="16" rx="2" fill="#fff"/><rect x="61" y="158.0" width="14" height="40" rx="7" fill="#B8195A"/><path d="M96 192.5V112.5l28.0 -24 28.0 24V192.5z" fill="#FBE49C"/><rect x="106" y="128.5" width="12" height="16" rx="2" fill="#fff"/><rect x="130" y="128.5" width="12" height="16" rx="2" fill="#fff"/><rect x="117" y="150.5" width="14" height="40" rx="7" fill="#24213B"/><path d="M152 185.0V105.0l28.0 -24 28.0 24V185.0z" fill="#BEDCF3"/><rect x="162" y="121.0" width="12" height="16" rx="2" fill="#fff"/><rect x="186" y="121.0" width="12" height="16" rx="2" fill="#fff"/><rect x="173" y="143.0" width="14" height="40" rx="7" fill="#24213B"/><path d="M208 177.5V97.5l28.0 -24 28.0 24V177.5z" fill="#F9CBB0"/><rect x="218" y="113.5" width="12" height="16" rx="2" fill="#fff"/><rect x="242" y="113.5" width="12" height="16" rx="2" fill="#fff"/><rect x="229" y="135.5" width="14" height="40" rx="7" fill="#B8195A"/><path d="M264 170.0V90.0l28.0 -24 28.0 24V170.0z" fill="#BFE6D2"/><rect x="274" y="106.0" width="12" height="16" rx="2" fill="#fff"/><rect x="298" y="106.0" width="12" height="16" rx="2" fill="#fff"/><rect x="285" y="128.0" width="14" height="40" rx="7" fill="#24213B"/><path d="M320 162.5V82.5l28.0 -24 28.0 24V162.5z" fill="#D9CCF1"/><rect x="330" y="98.5" width="12" height="16" rx="2" fill="#fff"/><rect x="354" y="98.5" width="12" height="16" rx="2" fill="#fff"/><rect x="341" y="120.5" width="14" height="40" rx="7" fill="#24213B"/><path d="M376 155.0V75.0l28.0 -24 28.0 24V155.0z" fill="#F6C4D5"/><rect x="386" y="91.0" width="12" height="16" rx="2" fill="#fff"/><rect x="410" y="91.0" width="12" height="16" rx="2" fill="#fff"/><rect x="397" y="113.0" width="14" height="40" rx="7" fill="#B8195A"/><path d="M432 147.5V67.5l28.0 -24 28.0 24V147.5z" fill="#FBE49C"/><rect x="442" y="83.5" width="12" height="16" rx="2" fill="#fff"/><rect x="466" y="83.5" width="12" height="16" rx="2" fill="#fff"/><rect x="453" y="105.5" width="14" height="40" rx="7" fill="#24213B"/><path d="M488 140.0V60.0l28.0 -24 28.0 24V140.0z" fill="#BEDCF3"/><rect x="498" y="76.0" width="12" height="16" rx="2" fill="#fff"/><rect x="522" y="76.0" width="12" height="16" rx="2" fill="#fff"/><rect x="509" y="98.0" width="14" height="40" rx="7" fill="#24213B"/><path d="M544 132.5V52.5l28.0 -24 28.0 24V132.5z" fill="#BFE6D2"/><rect x="554" y="68.5" width="12" height="16" rx="2" fill="#fff"/><rect x="578" y="68.5" width="12" height="16" rx="2" fill="#fff"/><rect x="565" y="90.5" width="14" height="40" rx="7" fill="#B8195A"/></g><path d="M0 210V196L640 110v100z" fill="#BFE6D2"/><path d="M0 196 640 110" stroke="#24213B" stroke-width="2.5"/></svg>
+  </div>
+ </div>
+</section>
+
+<section class="block contact" id="quote">
+ <div class="wrap cgrid">
+  <div class="cside">
+   <h2>Ask for a free quote</h2>
+   <p>Tell us a little about your house and we'll call you back to arrange a free consultation. Prefer to talk now? Ring the office.</p>
+   <a class="bigtel" href="tel:+441179826596">0117 982 6596</a>
+   <div class="cinfo">
+    <p><b>Email</b><a href="mailto:info@jonpritchard.co.uk">info@jonpritchard.co.uk</a></p>
+    <p><b>Office</b>24–26 Bedminster Road, Bedminster, Bristol BS3 5PD</p>
+   </div>
+  </div>
+  <form id="qf" novalidate>
+   <label>Your name<input id="q-name" name="name" autocomplete="name" required></label>
+   <label>Phone number<input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+   <label>Postcode<input id="q-pc" name="postcode" autocomplete="postal-code" autocapitalize="characters"></label>
+   <label>Project type<select id="q-type" name="type"><option>Loft conversion</option><option>Dormer loft</option><option>Hip-to-gable loft</option><option>En-suite or bathroom</option><option>VELUX windows</option><option>Not sure yet</option></select></label>
+   <label class="full">Anything else we should know<textarea id="q-notes" name="notes" placeholder="House type, what you'd use the room for, timings"></textarea></label>
+   <button class="btn primary fbtn" type="submit">Request my free quote</button>
+   <p class="done" id="qdone" hidden aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="fgrid">
+   <div>
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#jp"/></svg><span class="word"><b>Jon Pritchard</b><i>Loft conversions, Bristol</i></span></a>
+    <p class="tag">Helping you move up.</p>
+   </div>
+   <ul>
+    <li><b>Contact</b></li><li><a href="tel:+441179826596">0117 982 6596</a></li>
+    <li><a href="mailto:info@jonpritchard.co.uk">info@jonpritchard.co.uk</a></li>
+   </ul>
+   <ul>
+    <li><b>Office</b></li><li>24–26 Bedminster Road</li><li>Bedminster, Bristol BS3 5PD</li>
+   </ul>
+  </div>
+  <div class="by"><span>Jon Pritchard Ltd, company no. 05836445</span><span>Sample website by Buildsoft. The houses are a 3D illustration.</span></div>
+ </div>
+</footer>
+
+<div class="mbar">
+ <a class="btn primary" href="tel:+441179826596"><svg aria-hidden="true"><use href="#phone"/></svg>Call now</a>
+ <a class="btn ghost" href="#quote">Free quote</a>
+</div>
+
+<script>
+{
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>10),{passive:true});
+
+/* roof explainer: morph between profiles */
+const W={
+ velux:{t:'VELUX only',b:'The simplest conversion opens up the loft you already have, with new steel beams and VELUX windows set into the slope. It works best where the roof has a high ridge.',
+  side:[[40,120],[140,40],[146,44.8],[228,110.4],[234,115.2],[240,120]],vx:[180,72,38.7],
+  front:[[40,120],[40,40],[150,40],[150,40],[240,120],[240,120]]},
+ dormer:{t:'Rear dormer',b:'Most people add at least one dormer, flat or pitched. It builds out the back slope of the roof so far more of the floor has full standing height.',
+  side:[[40,120],[140,40],[146,46],[228,46],[228,120],[240,120]],vx:[100,72,-38.7],
+  front:[[40,120],[40,40],[150,40],[150,40],[240,120],[240,120]]},
+ hip:{t:'Hip-to-gable',b:'For some detached and semi-detached houses, the sloping end of the roof is built up into a full gable. That raises a section of the roofline and adds space inside.',
+  side:[[40,120],[140,40],[146,44.8],[228,110.4],[234,115.2],[240,120]],vx:[180,72,38.7],
+  front:[[40,120],[40,40],[150,40],[236,40],[240,44],[240,120]]}
+};
+const sideP=document.getElementById('side-roof'),frontP=document.getElementById('front-roof'),vel=document.getElementById('side-velux');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur={side:W.velux.side.map(p=>p.slice()),front:W.velux.front.map(p=>p.slice()),vx:W.velux.vx.slice()};
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+function draw(s){sideP.setAttribute('points',pts(s.side));frontP.setAttribute('points',pts(s.front));
+ vel.setAttribute('transform',`translate(${s.vx[0]} ${s.vx[1]}) rotate(${s.vx[2]}) translate(-11 -4)`);}
+draw(cur);
+let anim;
+function go(k){
+ const from=JSON.parse(JSON.stringify(cur)),to=W[k];
+ document.getElementById('w-title').textContent=to.t;document.getElementById('w-body').textContent=to.b;
+ cancelAnimationFrame(anim);
+ if(reduce){cur={side:to.side,front:to.front,vx:to.vx};draw(cur);return}
+ const t0=performance.now(),D=650;
+ const step=now=>{let t=Math.min(1,(now-t0)/D);const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const L=(a,b)=>a+(b-a)*e;
+  cur={side:from.side.map((p,i)=>[L(p[0],to.side[i][0]),L(p[1],to.side[i][1])]),front:from.front.map((p,i)=>[L(p[0],to.front[i][0]),L(p[1],to.front[i][1])]),vx:from.vx.map((v,i)=>L(v,to.vx[i]))};
+  draw(cur);if(t<1)anim=requestAnimationFrame(step)};
+ anim=requestAnimationFrame(step);
+}
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach((b,i)=>{
+ b.addEventListener('click',()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});go(b.dataset.way)});
+ b.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click()});
+});
+
+/* sample form */
+const f=document.getElementById('qf'),done=document.getElementById('qdone');
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.elements.name.value.trim(),p=f.elements.phone.value.trim();done.hidden=false;
+ if(!n||!p){done.classList.add('err');done.textContent='Add your name and phone number so the office can call you back.';(n?f.elements.phone:f.elements.name).focus();return}
+ done.classList.remove('err');
+ done.textContent=`Thanks, ${n}. This is a sample website, so nothing was sent. On the live site your request would go straight to the office.`;f.reset()});
+}
+</script>
+<script type="module" src="./js/scene.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
